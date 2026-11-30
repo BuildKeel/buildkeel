@@ -1,13 +1,13 @@
 # Install
 
-This page installs BuildKeel in Claude Code, Antigravity or Pi, checks that it works, and shows how to update or remove it. Install it one way, then set up your repository with [Your first change](getting-started.md).
+This page installs BuildKeel in Claude Code, Antigravity, Pi, Codex or Cursor, checks that it works, and shows how to update or remove it. Install it one way, then set up your repository with [Your first change](getting-started.md).
 
 ## Before you start
 
 You need three things on your machine.
 
-- **Claude Code, Antigravity or Pi.**
-- **Node.js 20 or later.** It comes with `npx`, which the Antigravity install uses. Pi itself needs Node.js 22.19 or later. Check with `node --version`. If it is missing or older, install it from [nodejs.org](https://nodejs.org) or with your version manager (for example `nvm install 20`). BuildKeel tells you if it cannot find a suitable Node.js.
+- **Claude Code, Antigravity, Pi, Codex or Cursor.** In Cursor, the editor and its CLI (`agent`) both work.
+- **Node.js 20 or later.** It comes with `npx`, which the Antigravity and Cursor installs use. Pi itself needs Node.js 22.19 or later. Check with `node --version`. If it is missing or older, install it from [nodejs.org](https://nodejs.org) or with your version manager (for example `nvm install 20`). BuildKeel tells you if it cannot find a suitable Node.js.
 - **git.**
 
 ## 1. Install in Claude Code
@@ -51,7 +51,7 @@ This installs BuildKeel for every project you open in Antigravity.
 1. In a terminal, run:
 
    ```sh
-   npx buildkeel install
+   npx buildkeel install --antigravity
    ```
 
    This puts BuildKeel in `~/.gemini/config/plugins/buildkeel/`.
@@ -78,20 +78,56 @@ This installs BuildKeel for you, in every project you open in Pi.
 
 BuildKeel registers its own server with Pi: nothing is written to your `mcp.json` or to the repository. If you have added a server named `buildkeel` to your own `mcp.json`, Pi uses yours instead, and `/bk-settings` says so.
 
-## 4. Install for one project only
+## 4. Install in Codex
 
-In Claude Code, choose **For everyone working in this repository** or **For you, in this repository only** in [step 4 of the Claude Code install](#1-install-in-claude-code). In Pi, add `-l`: `pi install -l npm:buildkeel` writes it to the project's `.pi/settings.json`, and Pi loads it only once you trust the project (Pi asks the first time you start it there; an install for you needs no trust). In Antigravity, you install into the project's folder.
+You install BuildKeel from its marketplace, the same public repository as for Claude Code.
 
 1. In a terminal, run:
 
    ```sh
-   npx buildkeel install --workspace /path/to/your/project
+   codex plugin marketplace add BuildKeel/buildkeel
+   codex plugin add bk@buildkeel
+   ```
+
+2. Start Codex in your project.
+3. Run `/hooks` and trust BuildKeel's hooks. Codex runs a plugin's hooks only once you trust them, and asks again after every BuildKeel update. Until then, edits are not checked and no context is loaded: BuildKeel's first answer in a session says so.
+
+BuildKeel's tools run without an approval prompt each time.
+
+When you run `$bk:init`, BuildKeel writes its agents into the project's `.codex/agents/`, with your models, left out of git through `.git/info/exclude`. A teammate who clones a project set up elsewhere gets them at their first BuildKeel command. Codex keeps `.git` read-only in its sandbox, so each commit BuildKeel's build makes would need your approval: `$bk:init` ends with the line to add to your Codex settings (`~/.codex/config.toml`) so git can write in the project. BuildKeel never changes Codex's settings itself.
+
+## 5. Install in Cursor
+
+This installs BuildKeel for you, in every project you open in Cursor, in the editor and the CLI.
+
+1. In a terminal, run:
+
+   ```sh
+   npx buildkeel install --cursor
+   ```
+
+   This puts BuildKeel in `~/.cursor/plugins/local/bk/`, and adds BuildKeel's tools to the allow list in your Cursor settings (`~/.cursor/cli-config.json`), beside what you allow there, so they run without asking.
+2. Quit Cursor if it is running and open it again, or start a new CLI session.
+3. In each project, run `/bk-init` once, or, where BuildKeel is set up already, `/bk-status`. BuildKeel writes its commands into the project's `.cursor/commands/` and its rule into `.cursor/rules/`, left out of git through `.git/info/exclude`. The `/bk-` commands are listed from the next chat.
+
+BuildKeel writes no permission file into the project: Cursor uses a project's `.cursor/cli.json` in place of your own allow list, so the commands you allowed would be asked for again. Where a project has that file already, `/bk-init` adds BuildKeel's entry to it, or, when the file is committed, gives you the line to add.
+
+> **BuildKeel in Claude Code too?** Cursor loads your Claude Code plugins as well. BuildKeel's Claude Code build then steps aside in Cursor: its hooks do nothing, and its tools say to use the `/bk-` commands. Without the Cursor build, they say to install it.
+
+## 6. Install for one project only
+
+In Claude Code, choose **For everyone working in this repository** or **For you, in this repository only** in [step 4 of the Claude Code install](#1-install-in-claude-code). In Pi, add `-l`: `pi install -l npm:buildkeel` writes it to the project's `.pi/settings.json`, and Pi loads it only once you trust the project (Pi asks the first time you start it there; an install for you needs no trust). Codex and Cursor install BuildKeel for you, in every project. In Antigravity, you install into the project's folder.
+
+1. In a terminal, run:
+
+   ```sh
+   npx buildkeel install --antigravity --workspace /path/to/your/project
    ```
 
    This puts BuildKeel in `.agents/plugins/buildkeel/` inside that project. It also adds that folder to the repository's local ignore file (`.git/info/exclude`), so the folder is never committed and never shows as a change.
 2. Quit Antigravity if it is running, open it again with your project, and start a new conversation.
 
-## 5. Install without npm
+## 7. Install without npm
 
 Each release on [BuildKeel's releases page](https://github.com/BuildKeel/buildkeel/releases) carries the Antigravity package as an archive, `buildkeel-antigravity-<version>.zip`.
 
@@ -108,7 +144,7 @@ Each release on [BuildKeel's releases page](https://github.com/BuildKeel/buildke
 
 To update, do the same with a newer release's archive. To remove it, run `node install.mjs --remove`, with `--workspace /path/to/your/project` for a project install.
 
-## 6. Check that it works
+## 8. Check that it works
 
 Run two checks in a new session or conversation.
 
@@ -138,7 +174,21 @@ BuildKeel's commands are all named `/bk-<command>`, such as `/bk-init` and `/bk-
 
 BuildKeel's commands are all named `/bk-<command>`, with descriptions starting with "BuildKeel:". Type `/bk` to see them all, and type the input after a command, such as `/bk-approve US-001`.
 
-## 7. Update or remove it
+### In Codex
+
+1. Run `/hooks`. BuildKeel's hooks are listed as trusted.
+2. Run `$bk:status`. In a project that is not set up yet, it tells you how to set one up. In a project that is, it shows your spec tree.
+
+BuildKeel's commands are the plugin's skills, named `$bk:<command>`, such as `$bk:init` and `$bk:build`. Type `$bk` to see them all, and type the input after a command, such as `$bk:approve US-001`.
+
+### In Cursor
+
+1. Open a new chat in the project.
+2. Run `/bk-status`. In a project that is not set up yet, it tells you how to set one up. In a project that is, it shows your spec tree.
+
+BuildKeel's commands are all named `/bk-<command>`. Type `/bk` to see them all, and type the input after a command, such as `/bk-approve US-001`. Cursor names BuildKeel's server `plugin-bk-buildkeel` in its MCP settings.
+
+## 9. Update or remove it
 
 Update BuildKeel the way you installed it.
 
@@ -162,11 +212,11 @@ Claude Code updates BuildKeel on its own only if you turn that on.
 1. To update BuildKeel to the newest version, run this, then quit and reopen Antigravity:
 
    ```sh
-   npx buildkeel@latest update
+   npx buildkeel@latest update --antigravity
    ```
 
    `@latest` makes npx fetch the newest version rather than run one it has kept from before. For a project install, add `--workspace /path/to/your/project`.
-2. To remove BuildKeel, run `npx buildkeel remove`, with `--workspace /path/to/your/project` for a project install. For a project install, it also takes its line out of `.git/info/exclude`, leaving the rest of the file as it was.
+2. To remove BuildKeel, run `npx buildkeel remove --antigravity`, with `--workspace /path/to/your/project` for a project install. For a project install, it also takes its line out of `.git/info/exclude`, leaving the rest of the file as it was.
 
 ### In Pi
 
@@ -177,7 +227,34 @@ Claude Code updates BuildKeel on its own only if you turn that on.
    ```
 
    For a project install, run it in the project. An install pinned to a version, such as `npm:buildkeel@0.7.1`, stays on that version: install it again without the version to follow updates.
-2. To remove BuildKeel, run `pi remove npm:buildkeel` (with `-l` for a project install), then `npx buildkeel remove` in each repository, as on the other hosts.
+2. To remove BuildKeel, run `pi remove npm:buildkeel`, with `-l` for a project install.
+
+### In Codex
+
+1. To update BuildKeel to the newest version, run this, then start a new session and trust BuildKeel's hooks again in `/hooks`:
+
+   ```sh
+   codex plugin marketplace upgrade buildkeel
+   ```
+
+   Codex also brings its marketplaces up to date on its own when a session starts.
+2. To remove BuildKeel, run `npx buildkeel remove --codex` in each project, which removes BuildKeel's agents from `.codex/agents/` and their line in `.git/info/exclude`, leaving your own agents as they are. Then run:
+
+   ```sh
+   codex plugin remove bk@buildkeel
+   codex plugin marketplace remove buildkeel
+   ```
+
+### In Cursor
+
+1. To update BuildKeel to the newest version, run this, then quit Cursor and open it again, or start a new CLI session:
+
+   ```sh
+   npx buildkeel@latest update --cursor
+   ```
+
+   The commands and rule in each project are brought up to date at the first BuildKeel command there.
+2. To remove BuildKeel, run `npx buildkeel remove --cursor` in a project, or with `--workspace /path/to/your/project`. It removes the plugin, BuildKeel's entry in your Cursor settings, and BuildKeel's commands, rule and lines in `.git/info/exclude` in that project, leaving the rest as it was. In each other project, run `npx buildkeel remove --cursor --workspace /path/to/that/project` too, to take BuildKeel's files out of it.
 
 ### What stays behind
 
@@ -225,6 +302,21 @@ What BuildKeel adds to your sessions, and what to do when something goes wrong.
 - **Hooks** in Pi's own process, at session start, after compaction, when you send a message, and before and after an edit or a shell command. A held edit is stopped with BuildKeel's reason; anything else BuildKeel has to say is added to the tool's result.
 - **Two tools Pi does not have:** `bk_ask`, which asks you a question with choices (Enter takes the first; "Other…" lets you answer in your own words), and `bk_agent`, which starts BuildKeel's agents as separate Pi runs with only their role's tools and their own session files, kept in `~/.buildkeel/pi-agents/`.
 
+### What it adds to a Codex session
+
+- **Commands** starting with `$bk:`, which are the plugin's skills.
+- **The instructions** as a skill, which the agent reads when the work calls for it.
+- **A local server**, started by Codex. The agent reads and changes your spec tree through it. Nothing about you or your work is sent anywhere; once a day it asks the npm registry for BuildKeel's latest version number.
+- **Hooks**, once you trust them, at session start, after compaction, when you send a message, before and after an edit and around a shell command. A held edit is stopped with BuildKeel's reason.
+- **BuildKeel's agents**, in `.codex/agents/` in each project, which Codex starts as its own agents. Break-it runs in a worktree of its own, as a separate Codex run.
+
+### What it adds to a Cursor session
+
+- **Commands** starting with `/bk-`, and **a rule** that is always on, both in each project's `.cursor/` folder, left out of git.
+- **A local server**, started by Cursor. The agent reads and changes your spec tree through it. Nothing about you or your work is sent anywhere; once a day it asks the npm registry for BuildKeel's latest version number.
+- **Hooks** at session start, before and after an edit, and after each tool. A held edit is stopped with BuildKeel's reason; anything else BuildKeel has to say is added after the next tool.
+- **BuildKeel's agents**, started as separate Cursor CLI runs with their own settings in `~/.buildkeel/cursor-agents/`. BuildKeel limits each to its role: a reviewer cannot edit, and runs only commands that read.
+
 ### If something goes wrong in Claude Code
 
 - **"BuildKeel needs Node.js 20 or later"**: install Node.js as in [Before you start](#before-you-start), and start a new session.
@@ -244,6 +336,20 @@ What BuildKeel adds to your sessions, and what to do when something goes wrong.
 - **The agent has no BuildKeel tools**: run `/mcp`. If the `buildkeel` server failed, check that `node --version` works in the terminal you start Pi from, then run `/reload`.
 - **An agent does not start**: the model given for its role may not be one your keys or subscriptions cover. Run `/bk-models` to choose another, or ask your team if the role is set for everyone.
 
+### If something goes wrong in Codex
+
+- **BuildKeel says its hooks are not running**: run `/hooks` and trust BuildKeel's hooks. Codex asks again after every update.
+- **The agent has no BuildKeel tools**: run `codex plugin list` to check `bk@buildkeel` is installed, check that `node --version` works in the terminal you start Codex from, then start a new session.
+- **A commit asks for your approval each time**: add the project's `.git` folder to `writable_roots` under `[sandbox_workspace_write]` in `~/.codex/config.toml`, as `$bk:init` showed, and start Codex again.
+
+### If something goes wrong in Cursor
+
+- **`/bk-status` is not listed**: the commands are written into the project at `/bk-init`, or at the first BuildKeel command where the project is set up already, and are listed from the next chat.
+- **The agent has no BuildKeel tools**: check that BuildKeel is installed (`npx buildkeel install --cursor`) and turned on in Cursor's settings under MCP, as `plugin-bk-buildkeel`, then start a new chat.
+- **Cursor asks before each BuildKeel tool, or asks again for commands you allowed**: the project may have its own `.cursor/cli.json`, which Cursor uses in place of your own allow list. Run `/bk-init` to add BuildKeel's entry to it, or add your own entries there too.
+- **The tools say to use BuildKeel's Cursor build**: they are the Claude Code build's, which Cursor loaded from Claude Code. Install the Cursor build with `npx buildkeel install --cursor`.
+- **An agent does not start**: the model given for its role may not be in your Cursor plan. Run `/bk-models` to choose another, or ask your team if the role is set for everyone.
+
 **More:** [Your first change](getting-started.md), [Troubleshooting](troubleshooting.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-status`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:status`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-status`.

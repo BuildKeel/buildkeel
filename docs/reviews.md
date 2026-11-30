@@ -196,4 +196,4 @@ A review by the author is not an independent review. It does not count as the fi
 
 **More:** [Finish](finishing-a-unit.md), [Build](working-on-a-unit.md), [TDD evidence](tdd.md), [Models and effort per role](models.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-review`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:review`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-review`.

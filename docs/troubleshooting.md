@@ -14,6 +14,8 @@ What to do when BuildKeel does not work as you expect, and the known limits to p
 4. In Antigravity, ask "Which BuildKeel tools do you have?".
    The agent lists thirteen, from `get_context` to `review`. BuildKeel's server comes with the plugin, so it is not shown under **Additional options (…) > MCP Servers**, which lists the servers you added yourself.
 5. In Pi, run `/mcp` and `/bk-status`. The `buildkeel` server is listed as connected.
+6. In Codex, run `/hooks` and check BuildKeel's hooks are trusted, then run `$bk:status`.
+7. In Cursor, open a new chat in the project and run `/bk-status`. In Cursor's settings under MCP, `plugin-bk-buildkeel` is turned on.
 
 ### "BuildKeel needs Node.js 20 or later"
 
@@ -21,7 +23,8 @@ What to do when BuildKeel does not work as you expect, and the known limits to p
 2. If Node.js is missing or older than 20, install it from [nodejs.org](https://nodejs.org) or with your version manager, for example `nvm install 20`.
 3. In Claude Code, start a new session.
 4. In Antigravity, run the install command again, then quit and reopen Antigravity.
-5. In Pi, start a new session.
+5. In Pi or Codex, start a new session.
+6. In Cursor, quit Cursor and open it again, or start a new CLI session.
 
 ### The `buildkeel` server is not connected in `/mcp`
 
@@ -69,7 +72,7 @@ Another plugin already uses the folder `buildkeel` there. BuildKeel leaves it al
 
 Both installs bring a server named `buildkeel`, and Antigravity runs only one of them.
 
-1. Remove one of them: `npx buildkeel remove` for the install for every project, or `npx buildkeel remove --workspace /path/to/your/project` for a project install.
+1. Remove one of them: `npx buildkeel remove --antigravity` for the install for every project, or `npx buildkeel remove --antigravity --workspace /path/to/your/project` for a project install.
 2. Quit and reopen Antigravity.
 
 ## Setup and settings
@@ -323,4 +326,4 @@ A test belongs to a test case or scenario because its name, or the line it is on
 
 **More:** [What BuildKeel does not do](does-not-do.md), [Install](install.md), [Status and usage](status.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-status`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:status`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-status`.

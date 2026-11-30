@@ -64,7 +64,7 @@ When a change's tasks are all ticked already, Claude says so and that you can fi
 
 A fresh agent is a separate agent that starts with only one task's context, does the work, and reports back. Your conversation stays in charge of the run: it starts each agent, checks what it did, has the task reviewed, and finishes it (Full SDLC) or ticks it (Spec-driven). An agent never finishes, ticks or approves anything. As each one starts, Claude says so in one line, such as "Building TK-001 with the BuildKeel implementer agent."
 
-A fresh agent sees only what it needs, so a long run does not fill one conversation, and each task is built without the history of the ones before it. BuildKeel ships its agents with the plugin, for Claude Code, Antigravity and Pi: there is nothing to install or turn on. Pi has no agents of its own, so there BuildKeel starts each as a separate Pi run, with only its role's tools.
+A fresh agent sees only what it needs, so a long run does not fill one conversation, and each task is built without the history of the ones before it. BuildKeel ships its agents with the plugin, for Claude Code, Antigravity, Pi, Codex and Cursor: there is nothing to install or turn on. In Codex, `/bk:init` writes them into the project. Pi has no agents of its own, and Cursor's own agents cannot use BuildKeel's tools when they only read, so there BuildKeel starts each as a separate run, with only its role's tools.
 
 The default is **Fresh agent per task**, set with `runs.build` in `buildkeel.yaml`: `fresh-agents` or `here`. It only decides which choice comes first: the other is always offered too. See [Feature switches](settings.md).
 
@@ -537,7 +537,7 @@ BuildKeel: src/billing/invoice.ts is outside the areas TK-001 relates to so far 
 - Tests are never outside the scope, wherever the project keeps them.
 - While no area is known, as for the first task under a new story when neither names a scope, nothing is said. The areas grow as the work is committed.
 - A story that describes code from before BuildKeel names the paths it covers, so the first task under it is warned about work elsewhere before it has any code of its own.
-- In Antigravity, the note reaches the agent right before its next step. In Pi, it comes with the edit's result.
+- In Antigravity, the note reaches the agent right before its next step. In Pi, Codex and Cursor, it comes with the edit's result.
 
 ### Sessions
 
@@ -572,7 +572,7 @@ Antigravity tells BuildKeel about each step of the agent rather than about sessi
 - **Each new message** in a conversation adds only what changed since the last report, such as a unit that was started or finished. When nothing changed, nothing is added. A conversation reopened later keeps its history, so nothing is loaded again.
 - **After Antigravity compacts a conversation**, the report and the context come back. BuildKeel sees the compaction in the conversation's record that Antigravity keeps. If that record cannot be read, each new message is reminded of the active unit instead, and the agent loads its context again when it needs it.
 
-Pi has session events of its own, like Claude Code: the report and the active unit's context come before the model's next reply at a session's start and after Pi compacts it.
+Pi and Codex have session events of their own, like Claude Code: the report and the active unit's context come before the model's next reply at a session's start and after the host compacts it. Codex runs BuildKeel's hooks only once you trust them in `/hooks`, and asks again after each update. Cursor gives the report and the context at a session's start; after Cursor compacts a conversation, they come back after the agent's next tool.
 
 What BuildKeel remembers about each conversation is kept in `.buildkeel/conversations/` in the working tree.
 
@@ -582,4 +582,4 @@ When a session starts, BuildKeel fetches the spec repo's remote in the backgroun
 
 **More:** [Finish](finishing-a-unit.md), [Reviews and the fix loop](reviews.md), [TDD evidence](tdd.md), [Models and effort per role](models.md), [Feature switches](settings.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-build`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:build`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-build`.

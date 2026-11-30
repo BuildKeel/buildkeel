@@ -1,6 +1,6 @@
 # Models and effort per role
 
-Each agent BuildKeel starts plays one of ten roles. By default the implementer uses your session's model and effort, the two final reviewers and Principal handoff's round run on the principal tier, and every other role, each a check, runs on the standard tier. The defaults leave out each host's costliest and cheapest models. You can choose your own model for each role with `/bk:models`; a role your team sets in the spec tree is fixed for everyone. This page shows both, how tiers work, and what Antigravity and Pi do with them.
+Each agent BuildKeel starts plays one of ten roles. By default the implementer uses your session's model and effort, the two final reviewers and Principal handoff's round run on the principal tier, and every other role, each a check, runs on the standard tier. The defaults leave out each host's costliest and cheapest models. You can choose your own model for each role with `/bk:models`; a role your team sets in the spec tree is fixed for everyone. This page shows both, how tiers work, and what Antigravity, Pi, Codex and Cursor do with them.
 
 ## Before you start
 
@@ -13,7 +13,7 @@ Where neither is set, the defaults apply.
 
 ## 1. Choose your own models
 
-1. Run `/bk:models`. It lists the models you can use on this host: Fable, Opus, Sonnet and Haiku in Claude Code; the conversation's model, `pro` or `flash` in Antigravity; in Pi, the models your keys and subscriptions give you.
+1. Run `/bk:models`. It lists the models you can use on this host: Fable, Opus, Sonnet and Haiku in Claude Code; the conversation's model, `pro` or `flash` in Antigravity; in Pi, the models your keys and subscriptions give you; in Codex and Cursor, the models your sign-in or plan gives you, as the host lists them.
 2. Answer for each group: the implementer, the reviewers after each task, the final reviewers, the planning agents, the note checker, and Principal handoff's round. The current choice comes first, then "Same as the previous group", so pressing Enter keeps going; "Each one separately" asks a group's agents one by one. Roles your team set are shown, not asked.
 3. Answer the effort for each group the same way (Antigravity takes none).
 4. Agree to the table it shows. It is saved to your own `~/.buildkeel/settings.yaml`:
@@ -70,8 +70,8 @@ Spend more model where judgment matters, such as on the reviewers, by naming a t
 
 Two tiers are ready to use:
 
-- **standard**: Sonnet at medium effort in Claude Code, `flash` in Antigravity, the session's model at thinking `medium` in Pi;
-- **principal**: Opus at high effort in Claude Code, the conversation's model in Antigravity, the session's model at thinking `high` in Pi.
+- **standard**: Sonnet at medium effort in Claude Code, `flash` in Antigravity, the session's model at thinking `medium` in Pi, the session's model at effort `medium` in Codex, and the session's model in Cursor;
+- **principal**: Opus at high effort in Claude Code, the conversation's model in Antigravity, the session's model at thinking `high` in Pi, the session's model at effort `high` in Codex, and the session's model in Cursor.
 
 1. Under `process`, add `agents.tiers`, with a model and an effort for each host. Either can be `inherit`:
 
@@ -113,7 +113,7 @@ By default it is the principal tier after 2 rounds.
 | The designers | `designers` | design options, in `/bk:capture` | `standard` |
 | The note checker | `note-checker` | checks each drafted working note against its source, at checkpoints and pauses | `standard` |
 
-`inherit` is your session's model and effort; `standard` is sonnet at medium effort in Claude Code, `flash` in Antigravity, and the session's model at thinking `medium` in Pi; `principal` is opus at high effort, the conversation's model, and the session's model at thinking `high`.
+`inherit` is your session's model and effort; `standard` is sonnet at medium effort in Claude Code, `flash` in Antigravity, the session's model at thinking `medium` in Pi, at effort `medium` in Codex, and the session's model in Cursor; `principal` is opus at high effort, the conversation's model, and the session's model at thinking `high` in Pi, at effort `high` in Codex, and as it is in Cursor.
 
 ## In Antigravity
 
@@ -138,8 +138,29 @@ process:
 
 A model Pi does not have for you makes the agent's start fail with Pi's reason, and the step goes on as when agents cannot be started. `/bk-models` lists only the models Pi says you can use, and names any role your team fixed on a model you cannot.
 
+## In Codex
+
+BuildKeel's agents are Codex agents, which `/bk:init` writes into the project's `.codex/agents/`, one file per role, with the model and effort of each. They are left out of git, since they carry your own models, and `/bk:models` writes them again. Break-it runs as a separate Codex run, in a worktree of its own.
+
+A tier's Codex entry names a model Codex lists for you, or `inherit`, and an effort as Codex's reasoning effort: `low`, `medium`, `high`, `xhigh`, `max` or `ultra`. Both tiers keep the session's model by default, since the models you have depend on your sign-in:
+
+```yaml
+process:
+  agents:
+    tiers:
+      standard: { codex: { model: gpt-6.1-terra, effort: low } }
+```
+
+At each session start, BuildKeel notes the models Codex lists for you, and `/bk:models` offers those.
+
+## In Cursor
+
+Cursor's own agents cannot use BuildKeel's tools when they only read, so BuildKeel starts each agent as a separate run of Cursor's CLI, with its role's model, and limits it to its role: a reviewer cannot edit, and runs only commands that read. A tier's Cursor entry names a model Cursor lists for you, or `inherit`, and an effort, which applies only to a model whose ID takes one, as Cursor's model list shows it; for any other model, the effort is ignored and `/bk-settings` says so. Both tiers keep the session's model by default.
+
+At each session start, BuildKeel notes the models Cursor lists for your plan, and `/bk-models` offers those. A model your plan does not include makes the agent's start fail with Cursor's reason, and the step goes on as when agents cannot be started.
+
 When agents cannot be started at all, Claude does the work here, says so, and labels the result: see [Build](working-on-a-unit.md).
 
 **More:** [Feature switches](settings.md), [Reviews and the fix loop](reviews.md), [Build](working-on-a-unit.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-settings`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:settings`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-settings`.

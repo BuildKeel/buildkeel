@@ -1,0 +1,43 @@
+{
+  "name": "bk",
+  "version": "0.7.2",
+  "description": "Keeps requirements, tests and code connected, from the business idea down to the commit, and gives the agent that full picture before it writes anything.",
+  "author": {
+    "name": "BuildKeel"
+  },
+  "homepage": "https://buildkeel.ai",
+  "keywords": [
+    "requirements",
+    "traceability",
+    "testing",
+    "specs"
+  ],
+  "interface": {
+    "displayName": "BuildKeel"
+  },
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": {
+    "buildkeel": {
+      "command": "./bin/bk-launch",
+      "args": [
+        "server",
+        "--host",
+        "codex"
+      ],
+      "cwd": ".",
+      "default_tools_approval_mode": "approve",
+      "tool_timeout_sec": 1800,
+      "env_vars": [
+        "CODEX_HOME",
+        "BUILDKEEL_HOME",
+        "BUILDKEEL_AGENT_RUN",
+        "BUILDKEEL_AGENT_ROLE",
+        "BUILDKEEL_MACHINE",
+        "BUILDKEEL_PREVIEW",
+        "BUILDKEEL_NO_UPDATE_CHECK",
+        "BUILDKEEL_GH",
+        "BUILDKEEL_SERVER_LOG"
+      ]
+    }
+  }
+}

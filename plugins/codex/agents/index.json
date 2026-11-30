@@ -1,0 +1,52 @@
+{
+  "bk-break-it": {
+    "file": "bk-break-it.md",
+    "access": "worktree",
+    "description": "BuildKeel's break-it agent. Writes tests that try to break a unit's code, in its own worktree only, and runs them. Started by $bk:build, $bk:done and $bk:review; not for general use."
+  },
+  "bk-designer": {
+    "file": "bk-designer.md",
+    "access": "read",
+    "description": "BuildKeel's designer. Proposes one design for an interface that several tasks share, for comparison with others. Read-only. Started by $bk:capture; not for general use."
+  },
+  "bk-edge-cases": {
+    "file": "bk-edge-cases.md",
+    "access": "read",
+    "description": "BuildKeel's edge-case suggestions. Proposes up to five missing test cases or scenarios for a test plan or a change, ranked by risk. Read-only. Started by $bk:capture and $bk:new; not for general use."
+  },
+  "bk-final-quality-reviewer": {
+    "file": "bk-final-quality-reviewer.md",
+    "access": "read",
+    "description": "BuildKeel's final quality reviewer. Reviews a whole unit's or change's diff, when it is finished, by category, with a severity, file and line for each finding. Read-only. Started by $bk:done and $bk:review; not for general use."
+  },
+  "bk-final-spec-reviewer": {
+    "file": "bk-final-spec-reviewer.md",
+    "access": "read",
+    "description": "BuildKeel's final spec reviewer. Checks a whole unit's or change's work, when it is finished, against each requirement, acceptance criterion or scenario by ID, including those that span tasks. Read-only. Started by $bk:done and $bk:review; not for general use."
+  },
+  "bk-implementer": {
+    "file": "bk-implementer.md",
+    "access": "edit",
+    "description": "BuildKeel's implementer. Builds one task or unit, test first, from the context it is given, and reports one status. Started by $bk:build; not for general use."
+  },
+  "bk-note-checker": {
+    "file": "bk-note-checker.md",
+    "access": "read",
+    "description": "BuildKeel's note checker. Checks that each drafted working note is supported by its source. Read-only. Started at checkpoints and pauses; not for general use."
+  },
+  "bk-quality-reviewer": {
+    "file": "bk-quality-reviewer.md",
+    "access": "read",
+    "description": "BuildKeel's quality reviewer. Reviews one task's diff, after it is built in a run, by category, with a severity, file and line for each finding. Read-only. Started by $bk:build and $bk:review; not for general use."
+  },
+  "bk-readiness-reader": {
+    "file": "bk-readiness-reader.md",
+    "access": "read",
+    "description": "BuildKeel's readiness reader. Reads an agreed set of planned work from one angle (the builder, the tester or the operator) and lists the questions that person would ask. Read-only. Started by $bk:capture; not for general use."
+  },
+  "bk-spec-reviewer": {
+    "file": "bk-spec-reviewer.md",
+    "access": "read",
+    "description": "BuildKeel's spec reviewer. Checks one task's work, after it is built in a run, against each requirement, acceptance criterion or scenario by ID. Read-only. Started by $bk:build and $bk:review; not for general use."
+  }
+}

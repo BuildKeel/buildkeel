@@ -1,4 +1,4 @@
-# BuildKeel for Claude Code, Antigravity and Pi
+# BuildKeel for Claude Code, Antigravity, Pi, Codex and Cursor
 
 BuildKeel keeps your specs, tests and code connected, and gives your coding agent that picture before it writes anything. It works in one of two modes, chosen for each spec tree:
 
@@ -21,13 +21,26 @@ You need Node.js 20 or later, and git.
 **Antigravity:** run this in a terminal, then quit Antigravity and open it again.
 
 ```sh
-npx buildkeel install
+npx buildkeel install --antigravity
 ```
 
 **Pi:** run this in a terminal, then start Pi in your project.
 
 ```sh
 pi install npm:buildkeel
+```
+
+**Codex:** run these in a terminal, then start Codex and trust BuildKeel's hooks in `/hooks`.
+
+```sh
+codex plugin marketplace add BuildKeel/buildkeel
+codex plugin add bk@buildkeel
+```
+
+**Cursor:** run this in a terminal, then quit Cursor and open it again.
+
+```sh
+npx buildkeel install --cursor
 ```
 
 For installing in one project only, updating and removing, see [Install](docs/install.md).
@@ -62,11 +75,11 @@ Business Idea → Epic → User Story → Task → Test cases → Code
 
 One spec tree can serve many code repositories, or sit in a folder of a single repository.
 
-The plugin needs no server and no account. It works with git and your coding agent, Claude Code, Antigravity or Pi, and nothing leaves your repositories.
+The plugin needs no server and no account. It works with git and your coding agent, Claude Code, Antigravity, Pi, Codex or Cursor, and nothing leaves your repositories.
 
 ## Commands
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen instead of a colon: `/bk-init`, `/bk-build` and so on.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:init`, `$bk:build` and so on. In Antigravity, Pi and Cursor, use a hyphen instead of a colon: `/bk-init`, `/bk-build` and so on.
 
 | Command | What it does |
 |---|---|

@@ -1,27 +1,27 @@
 # Commands
 
-BuildKeel has 15 commands. This page gives each one: what it does, what you can type, and how it behaves in each mode. The commands are the same in both modes, and each adapts to the mode of your spec tree (see [Choose a mode](modes.md)).
+BuildKeel has 16 commands. This page gives each one: what it does, what you can type, and how it behaves in each mode. The commands are the same in both modes, and each adapts to the mode of your spec tree (see [Choose a mode](modes.md)).
 
 ## All commands
 
-| Command | What it does | In Antigravity and Pi |
-|---|---|---|
-| [/bk:init](#bkinit) | Sets up BuildKeel in this repository, with a new spec tree or an existing one. | `/bk-init` |
-| [/bk:capture](#bkcapture) | Turns what you discussed into a plan: a plain summary, then the artifacts or the change, agreed one by one or all at once. | `/bk-capture` |
-| [/bk:new](#bknew) | Drafts an artifact or a change, breaks a parent down into drafts of its children, or records a defect. | `/bk-new` |
-| [/bk:approve](#bkapprove) | Approves a draft or a new version after checking it, or a set of drafts in one review. | `/bk-approve` |
-| [/bk:build](#bkbuild) | Starts a unit and builds it: all of it, the next piece only, or set up to work together. | `/bk-build` |
-| [/bk:done](#bkdone) | Finishes a unit: checks its tests, then writes its completion record, or archives a change. | `/bk-done` |
-| [/bk:review](#bkreview) | Reviews the work on a unit or change with fresh reviewers: its spec by ID, its code quality, and tests that try to break it. | `/bk-review` |
-| [/bk:pause](#bkpause) | Pauses where you are, to pick it up in a new session or on another machine: the work on a unit or change, or an exploration, kept as a thread. | `/bk-pause` |
-| [/bk:resume](#bkresume) | Resumes paused work, by its ID, or from a list of what is paused, the most recent first. | `/bk-resume` |
-| [/bk:status](#bkstatus) | Shows the overview: the tree, work in progress, claims, gaps and what can be started next. | `/bk-status` |
-| [/bk:settings](#bksettings) | Shows how the repository is set up: the mode, the process and its gates or the numbering, and the templates. | `/bk-settings` |
-| [/bk:models](#bkmodels) | Chooses the model and effort for each of BuildKeel's agents on this host, from the models you can use. | `/bk-models` |
-| [/bk:impact](#bkimpact) | Reviews what a change to an approved artifact or a capability spec affects, one suspect at a time. | `/bk-impact` |
-| [/bk:onboard](#bkonboard) | Documents code from before BuildKeel, area by area. | `/bk-onboard` |
-| [/bk:stats](#bkstats) | Shows your own BuildKeel usage over a period, kept on this machine only. | `/bk-stats` |
-| [/bk:migrate](#bkmigrate) | Moves a Spec-driven tree to Full SDLC, or upgrades a spec tree in an older format, without touching approved versions. | `/bk-migrate` |
+| Command | What it does | In Codex | In Antigravity, Pi and Cursor |
+|---|---|---|---|
+| [/bk:init](#bkinit) | Sets up BuildKeel in this repository, with a new spec tree or an existing one. | `$bk:init` | `/bk-init` |
+| [/bk:capture](#bkcapture) | Turns what you discussed into a plan: a plain summary, then the artifacts or the change, agreed one by one or all at once. | `$bk:capture` | `/bk-capture` |
+| [/bk:new](#bknew) | Drafts an artifact or a change, breaks a parent down into drafts of its children, or records a defect. | `$bk:new` | `/bk-new` |
+| [/bk:approve](#bkapprove) | Approves a draft or a new version after checking it, or a set of drafts in one review. | `$bk:approve` | `/bk-approve` |
+| [/bk:build](#bkbuild) | Starts a unit and builds it: all of it, the next piece only, or set up to work together. | `$bk:build` | `/bk-build` |
+| [/bk:done](#bkdone) | Finishes a unit: checks its tests, then writes its completion record, or archives a change. | `$bk:done` | `/bk-done` |
+| [/bk:review](#bkreview) | Reviews the work on a unit or change with fresh reviewers: its spec by ID, its code quality, and tests that try to break it. | `$bk:review` | `/bk-review` |
+| [/bk:pause](#bkpause) | Pauses where you are, to pick it up in a new session or on another machine: the work on a unit or change, or an exploration, kept as a thread. | `$bk:pause` | `/bk-pause` |
+| [/bk:resume](#bkresume) | Resumes paused work, by its ID, or from a list of what is paused, the most recent first. | `$bk:resume` | `/bk-resume` |
+| [/bk:status](#bkstatus) | Shows the overview: the tree, work in progress, claims, gaps and what can be started next. | `$bk:status` | `/bk-status` |
+| [/bk:settings](#bksettings) | Shows how the repository is set up: the mode, the process and its gates or the numbering, and the templates. | `$bk:settings` | `/bk-settings` |
+| [/bk:models](#bkmodels) | Chooses the model and effort for each of BuildKeel's agents on this host, from the models you can use. | `$bk:models` | `/bk-models` |
+| [/bk:impact](#bkimpact) | Reviews what a change to an approved artifact or a capability spec affects, one suspect at a time. | `$bk:impact` | `/bk-impact` |
+| [/bk:onboard](#bkonboard) | Documents code from before BuildKeel, area by area. | `$bk:onboard` | `/bk-onboard` |
+| [/bk:stats](#bkstats) | Shows your own BuildKeel usage over a period, kept on this machine only. | `$bk:stats` | `/bk-stats` |
+| [/bk:migrate](#bkmigrate) | Moves a Spec-driven tree to Full SDLC, or upgrades a spec tree in an older format, without touching approved versions. | `$bk:migrate` | `/bk-migrate` |
 
 ## How commands ask you
 
@@ -29,7 +29,7 @@ When a command asks a quick choice with nothing to read, such as the pace, it as
 
 A command that asks you something first checks that the repository is set up; when it is not, it says so and names `/bk:init`, and asks nothing.
 
-You can start a command by typing it, or by asking in your own words, such as "let's capture this" or "build the next task": Claude then starts it and says so in a line. Claude never starts one on its own initiative. Five commands start only when you type them, since they approve, finish, set up, migrate or choose your models: `/bk:approve`, `/bk:done`, `/bk:init`, `/bk:migrate` and `/bk:models`; asked for one of them in words, Claude asks you to type it. Claude may run `/bk:status`, `/bk:settings` and `/bk:stats` on its own, since they only read, and `/bk:pause` when you say words such as "let's stop here", since it saves nothing until you agree. In Claude Code the five are enforced; Antigravity has no way to enforce it, so there Claude is told to follow it.
+You can start a command by typing it, or by asking in your own words, such as "let's capture this" or "build the next task": Claude then starts it and says so in a line. Claude never starts one on its own initiative. Five commands start only when you type them, since they approve, finish, set up, migrate or choose your models: `/bk:approve`, `/bk:done`, `/bk:init`, `/bk:migrate` and `/bk:models`; asked for one of them in words, Claude asks you to type it. Claude may run `/bk:status`, `/bk:settings` and `/bk:stats` on its own, since they only read, and `/bk:pause` when you say words such as "let's stop here", since it saves nothing until you agree. In Claude Code the five are enforced; Antigravity, Pi, Codex and Cursor have no way to enforce it, so there Claude is told to follow it.
 
 ## /bk:init
 
@@ -208,7 +208,7 @@ To change a setting, edit `buildkeel.yaml` or `templates/` in the spec tree and 
 
 ## /bk:models
 
-**What it does.** Chooses the model and effort for each of BuildKeel's agents, on the host you use, from the models you can use there: Fable, Opus, Sonnet or Haiku in Claude Code; the conversation's model, pro or flash in Antigravity; in Pi, the models your keys and subscriptions give you. It asks in six groups: the implementer, the reviewers after each task, the final reviewers, the planning agents, the note checker, and the Principal handoff round. Each question offers the current choice first and "Same as the previous group" next, so Enter keeps going; "Each one separately" asks a group's agents one by one. Then it shows one table and saves it once you agree. `/bk:init` offers the same step at its end.
+**What it does.** Chooses the model and effort for each of BuildKeel's agents, on the host you use, from the models you can use there: Fable, Opus, Sonnet or Haiku in Claude Code; the conversation's model, pro or flash in Antigravity; in Pi, the models your keys and subscriptions give you; in Codex and Cursor, the models your sign-in or plan gives you. It asks in six groups: the implementer, the reviewers after each task, the final reviewers, the planning agents, the note checker, and the Principal handoff round. Each question offers the current choice first and "Same as the previous group" next, so Enter keeps going; "Each one separately" asks a group's agents one by one. Then it shows one table and saves it once you agree. `/bk:init` offers the same step at its end.
 
 **What you can type.** Nothing: `/bk:models` takes no arguments. It starts only when you type it.
 
@@ -307,4 +307,4 @@ The spec tree is already in format 5, the one this version of BuildKeel uses; th
 
 **More:** [Move to Full SDLC, or upgrade a tree](migration.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-init`, `/bk-capture`, `/bk-new`, `/bk-approve`, `/bk-build`, `/bk-done`, `/bk-review`, `/bk-pause`, `/bk-resume`, `/bk-status`, `/bk-settings`, `/bk-models`, `/bk-impact`, `/bk-onboard`, `/bk-stats`, `/bk-migrate`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:init`, `$bk:capture`, `$bk:new`, `$bk:approve`, `$bk:build`, `$bk:done`, `$bk:review`, `$bk:pause`, `$bk:resume`, `$bk:status`, `$bk:settings`, `$bk:models`, `$bk:impact`, `$bk:onboard`, `$bk:stats`, `$bk:migrate`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-init`, `/bk-capture`, `/bk-new`, `/bk-approve`, `/bk-build`, `/bk-done`, `/bk-review`, `/bk-pause`, `/bk-resume`, `/bk-status`, `/bk-settings`, `/bk-models`, `/bk-impact`, `/bk-onboard`, `/bk-stats`, `/bk-migrate`.

@@ -210,4 +210,4 @@ Each check reads the switches noted when the work started. A unit started with T
 
 **More:** [Change your configuration](configuration.md), [Models and effort per role](models.md), [Features](what-buildkeel-does.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-settings`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:settings`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-settings`.

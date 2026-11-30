@@ -204,13 +204,13 @@ The key is the `remote` from the pointer file. This file stays on your machine a
 
 ## Teams on several hosts
 
-One spec tree serves everyone, whichever host each person uses: Claude Code, Antigravity or Pi. The tree, its records and the commands are the same on each; only the commands' form differs (`/bk:build` in Claude Code, `/bk-build` in Antigravity and Pi). Each person installs BuildKeel for their own host (see [Install](install.md)), and work paused on one host can be resumed on another.
+One spec tree serves everyone, whichever host each person uses: Claude Code, Antigravity, Pi, Codex or Cursor. The tree, its records and the commands are the same on each; only the commands' form differs (`/bk:build` in Claude Code, `$bk:build` in Codex, `/bk-build` in Antigravity, Pi and Cursor). Each person installs BuildKeel for their own host (see [Install](install.md)), and work paused on one host can be resumed on another.
 
 A few things differ by host:
 
-- **Commands only you start** (`approve`, `done`, `init`, `migrate` and `models`) are enforced in Claude Code. Antigravity and Pi cannot block them, so there the agent is told the rule and follows it.
-- **Models and effort:** a tier names a model and an effort for each host, and each person can choose their own with `/bk:models`. Antigravity's agents take only the session's model, `pro` or `flash`, and no effort; Pi's take any model your keys give, with a thinking level. See [Models and effort per role](models.md).
-- **Agents:** Claude Code and Antigravity start BuildKeel's agents themselves; Pi has no agents, so BuildKeel brings a tool that starts each as a separate Pi run, with only its role's tools.
+- **Commands only you start** (`approve`, `done`, `init`, `migrate` and `models`) are enforced in Claude Code. Antigravity, Pi, Codex and Cursor cannot block them, so there the agent is told the rule and follows it.
+- **Models and effort:** a tier names a model and an effort for each host, and each person can choose their own with `/bk:models`. Antigravity's agents take only the session's model, `pro` or `flash`, and no effort; Pi's take any model your keys give, with a thinking level; Codex's and Cursor's take the models your sign-in or plan gives. See [Models and effort per role](models.md).
+- **Agents:** Claude Code, Antigravity and Codex start BuildKeel's agents themselves (in Codex, from the agent files `/bk:init` writes into the project); Pi has no agents, and Cursor's own cannot use BuildKeel's tools when they only read, so on those two BuildKeel starts each as a separate run, with only its role's tools.
 - **Completion records** note the host the work was finished on.
 
 ## Format versions
@@ -498,4 +498,4 @@ ids:
 
 **More:** [Spec-driven mode in depth](how-spec-driven-works.md), [Full SDLC mode in depth](how-full-sdlc-works.md), [Records and the audit trail](records.md), [Process: stages, kinds and documents](process-and-templates.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-status`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:status`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-status`.

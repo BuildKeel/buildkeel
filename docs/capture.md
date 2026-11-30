@@ -306,4 +306,4 @@ How version 0 is drafted from the code and your sources, its numbers and its sou
 
 **More:** [Build](working-on-a-unit.md), [Full SDLC mode in depth](how-full-sdlc-works.md), [Records and the audit trail](records.md), [The spec tree and its artifacts](spec-tree.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-capture`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:capture`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-capture`.

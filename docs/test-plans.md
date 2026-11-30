@@ -365,4 +365,4 @@ Changed-line coverage works the same way for a change.
 
 **More:** [TDD evidence](tdd.md), [Finish](finishing-a-unit.md), [When a requirement changes](change-impact.md), [Status and usage](status.md).
 
-Commands are shown in Claude Code's form. In Antigravity and Pi, use a hyphen: `/bk-new`, `/bk-approve`.
+Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk:`: `$bk:new`. In Antigravity, Pi and Cursor, use a hyphen: `/bk-new`, `/bk-approve`.
