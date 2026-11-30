@@ -1,4 +1,4 @@
-# BuildKeel for Claude Code, Antigravity, Pi, Codex and Cursor
+# BuildKeel for Claude Code, Codex, Pi, Cursor and Antigravity
 
 BuildKeel keeps your specs, tests and code connected, and gives your coding agent that picture before it writes anything. It works in one of two modes, chosen for each spec tree:
 
@@ -75,7 +75,7 @@ Business Idea → Epic → User Story → Task → Test cases → Code
 
 One spec tree can serve many code repositories, or sit in a folder of a single repository.
 
-The plugin needs no server and no account. It works with git and your coding agent, Claude Code, Antigravity, Pi, Codex or Cursor, and nothing leaves your repositories.
+The plugin needs no server and no account. It works with git and your coding agent, Claude Code, Codex, Pi, Cursor or Antigravity, and nothing leaves your repositories.
 
 ## Commands
 

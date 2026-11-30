@@ -52,7 +52,7 @@ With no unit or change active, `/bk:pause` keeps the conversation as a thread in
 
 `/bk:resume` brings paused work back where it was left, on this machine or another.
 
-1. Open Claude Code, Antigravity, Pi, Codex or Cursor in the repository.
+1. Open Claude Code, Codex, Pi, Cursor or Antigravity in the repository.
    The session report mentions what is paused, and Claude offers it once, in a line, unless your first message is about something else.
 2. Pull the spec tree if Claude offers to.
    If the spec tree was behind its remote at the last fetch, Claude offers to pull it once you turn to work, so that work paused elsewhere is there. Listing what is paused, and resuming, fetch the remote first, so work paused and pushed on another machine after your session began is found; when the spec tree is then behind, Claude offers to pull it.

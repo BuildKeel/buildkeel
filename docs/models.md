@@ -1,6 +1,6 @@
 # Models and effort per role
 
-Each agent BuildKeel starts plays one of ten roles. By default the implementer uses your session's model and effort, the two final reviewers and Principal handoff's round run on the principal tier, and every other role, each a check, runs on the standard tier. The defaults leave out each host's costliest and cheapest models. You can choose your own model for each role with `/bk:models`; a role your team sets in the spec tree is fixed for everyone. This page shows both, how tiers work, and what Antigravity, Pi, Codex and Cursor do with them.
+Each agent BuildKeel starts plays one of ten roles. By default the implementer uses your session's model and effort, the two final reviewers and Principal handoff's round run on the principal tier, and every other role, each a check, runs on the standard tier. The defaults leave out each host's costliest and cheapest models. You can choose your own model for each role with `/bk:models`; a role your team sets in the spec tree is fixed for everyone. This page shows both, how tiers work, and what Codex, Pi, Cursor and Antigravity do with them.
 
 ## Before you start
 

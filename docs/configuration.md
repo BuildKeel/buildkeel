@@ -12,7 +12,7 @@ You need a repository where `/bk:init` has already been run. If it has not, star
 
 Always start here. It tells you the mode, the process and which switches are on.
 
-1. Open Claude Code, Antigravity, Pi, Codex or Cursor in your repository.
+1. Open Claude Code, Codex, Pi, Cursor or Antigravity in your repository.
 2. Type `/bk:settings` and press Enter. In Codex, type `$bk:settings`; in Antigravity, Pi and Cursor, type `/bk-settings`.
 3. Read the result. It shows how the repository is set up: the mode, where the spec tree lives, the process or the numbering, every switch with its value and its default, each agent role's model and effort, and each template with where it comes from.
 
@@ -132,7 +132,7 @@ The gates, and the done gate's TDD and review-findings checks in Full SDLC, are 
 
 ## 5. Share it with your team
 
-Settings are committed with the spec tree, so everyone on the team works with the same checks, in Claude Code, Antigravity, Pi, Codex or Cursor.
+Settings are committed with the spec tree, so everyone on the team works with the same checks, in Claude Code, Codex, Pi, Cursor or Antigravity.
 
 1. Commit the change to the spec tree and push it, as you would any other change.
 2. Your teammates get it the next time they pull.

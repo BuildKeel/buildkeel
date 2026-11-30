@@ -6,7 +6,7 @@ Most work starts as a conversation. This page shows how to think an idea through
 
 BuildKeel stays out of the conversation until you want structure.
 
-1. Open Claude Code, Antigravity, Pi, Codex or Cursor in your repository.
+1. Open Claude Code, Codex, Pi, Cursor or Antigravity in your repository.
 2. Talk the idea through as you would without BuildKeel: what it is for, the options, the design, the code it touches.
    Claude brings up no stages, IDs or commands. It mentions no BuildKeel structure until you signal the discussion has reached a point.
 3. Let Claude check facts as you go.

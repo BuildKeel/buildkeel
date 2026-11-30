@@ -6,7 +6,7 @@
 
 The overview shows the tree with each artifact's state, the work in progress, what is missing, what is not shared yet, and what can be started next. It changes nothing.
 
-1. Open Claude Code, Antigravity, Pi, Codex or Cursor in your repository.
+1. Open Claude Code, Codex, Pi, Cursor or Antigravity in your repository.
 2. Run `/bk:status`.
 
    ```text title="/bk:status"

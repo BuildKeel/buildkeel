@@ -4,7 +4,7 @@ This page sets up BuildKeel in a repository and walks through a first piece of w
 
 ## Before you start
 
-You need BuildKeel installed in Claude Code, Antigravity, Pi, Codex or Cursor. See [Install](install.md).
+You need BuildKeel installed in Claude Code, Codex, Pi, Cursor or Antigravity. See [Install](install.md).
 
 ## 1. Set up a repository
 
