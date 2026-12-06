@@ -26,7 +26,7 @@ Always start here. It tells you the mode, the process and which switches are on.
    - Changes: CH-001, CH-002 and on.
    - Requirements: the capability's code, R and a number, such as AUTH-R1.
    - Defects: DEF-001. Ad-hoc units: AH-001.
-   Lock gate: block.
+   Lock check: block.
 
    Testing:
    - TDD at finish: reported (the default).
@@ -120,8 +120,8 @@ All of these sit under `process` in `buildkeel.yaml`.
 | `reviews.code-quality` | The code quality reviewer | `on` |
 | `reviews.break-it` | The break-it reviewer | `on` |
 | `reviews.each-task` | A review after each task | `on` |
-| `agents.roles` | The tier each agent role runs on | `inherit` for the implementer, `standard` for the rest |
-| `agents.tiers` | The model and effort of each tier | `standard`, `principal` |
+| `agents.roles` | The tier each agent role runs on | `principal` for the two final reviewers, `standard` for the rest |
+| `agents.tiers` | The model and effort of each tier | `standard` and `principal`: the session's model, with the effort relative to the session's |
 | `agents.handoff` | Principal handoff: the tier, and after how many failed fix rounds | `principal`, after `2` |
 | `continuity.threads` | What a pause does with nothing active | `ask` |
 | `continuity.heads-up` | Heads-up notes when a unit starts | `on` |
@@ -137,7 +137,7 @@ Settings are committed with the spec tree, so everyone on the team works with th
 1. Commit the change to the spec tree and push it, as you would any other change.
 2. Your teammates get it the next time they pull.
 
-Three things stay personal and are never shared: whether your own commits are stamped, your usage stats, and whether you chose the guided first change. Stamping is a git hook in your own copy of the repository; the other two are kept on your own machine. See [Personal settings](settings.md#personal-settings).
+Four things stay personal and are never shared: whether your own commits are stamped, your usage stats, whether you chose the guided first change, and the models you chose for BuildKeel's agents with `/bk:models`. Stamping is a git hook in your own copy of the repository; the others are kept on your own machine. See [Personal settings](settings.md#personal-settings).
 
 **More:** [Process: stages, kinds and documents](process-and-templates.md), [Templates](templates.md), [Feature switches](settings.md), [Models and effort per role](models.md).
 

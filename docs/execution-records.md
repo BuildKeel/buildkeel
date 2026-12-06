@@ -50,7 +50,9 @@ totals: { minutes: 15, usage: { input: 52900, output: 11200, cache-read: 402100,
 - **stops** and **departures:** why the run stopped on this task, and where the build departed from the plan.
 - **totals:** minutes, tokens and fix rounds for the task.
 
-When an agent's transcript cannot be read, what it did is taken from its report, and the record says so; its tokens are left out with the reason, never made up. A long list of actions, over 20 KB, is folded to a line per phase, such as `read 140 files`, and the record says so.
+Each agent is noted as it starts, so a build run carried on in a new conversation still records the agents the earlier conversation started. The note checker is listed with the others.
+
+When an agent's transcript cannot be read, what it did is taken from its report, and the record says so; its tokens are left out with the reason, never made up. An agent continued for a fix round is one session: its minutes and tokens are on its first entry, and the later entry says `continues: "implementer, round 1"` and holds no numbers, so nothing is counted twice. A long list of actions, over 20 KB, is folded to a line per phase, such as `read 140 files`, and the record says so.
 
 ## 2. See the choices an agent made by itself
 
@@ -72,7 +74,7 @@ usage:
   usage: { input: 128000, output: 30100, cache-read: 905000, cache-write: 61000 }
 ```
 
-When a session's tokens could not be read, the total leaves it out and names it, with why. Cost is never stored, only token counts. Claude Code, Pi and Cursor record cache writes; Antigravity and Codex do not, and an older Antigravity records no token counts at all.
+When a session's tokens could not be read, the total leaves it out and names it, with why. Cost is never stored, only token counts. Claude Code, Pi, Cursor and Codex record cache writes; Antigravity does not, nor does an older Codex, and an older Antigravity records no token counts at all.
 
 ## 4. Read the analytics files
 

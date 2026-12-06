@@ -344,7 +344,7 @@ When Build-ready tasks is turned on in a tree that already has tasks, the tasks 
 
 ### The Plan check
 
-When tasks are saved, and again in the approval preview in Full SDLC, BuildKeel checks them against each other and against the code: a use that no earlier task delivers, that the named file does not define, or from a library the project does not depend on, or at another version; a use with no source; a file that does not exist and that no task creates; an acceptance criterion or scenario no task's Verify names; a vague line; and tasks that depend on each other in a loop. Each is reported, and none stops a save or an approval:
+When tasks are saved, and again in the approval preview in Full SDLC, BuildKeel checks them against each other and against the code: a use that no earlier task delivers, that the named file does not define, or from a library the project does not depend on, or at another version; a use with no source; a file that does not exist and that no task creates; an acceptance criterion or scenario no task's Verify names; a vague line, such as "as needed" or "it works"; a Verify that names no command, no file and no ID, such as "the tests pass" or "by hand"; and tasks that depend on each other in a loop. Each is reported, and none stops a save or an approval:
 
 ```text title="The Plan check"
 Worth fixing (nothing is blocked):

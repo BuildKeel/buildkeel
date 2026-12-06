@@ -87,6 +87,8 @@ A command that asks you something first checks that the repository is set up. Wh
 
 A setting that cannot be read, such as a misspelled key or a value that is not allowed, keeps its default, so a mistake never stops work.
 
+A key at the top level of `buildkeel.yaml` that BuildKeel does not read is reported too, by validation and by `/bk:settings`. The usual cause is a section of the process, such as `planning:` or `gates:`, written at the top level: the report says to move it under `process:`.
+
 1. Ask Claude to "validate the spec tree".
    Validation reports the setting, naming the nearest setting when a key is misspelled.
 2. Correct it in the `process` section of the spec tree's `buildkeel.yaml`.
@@ -174,6 +176,15 @@ Claude is about to change code with no active unit.
    - build the unit the change belongs to, with `/bk:build`;
    - record it as an ad-hoc unit;
    - or say to go ahead without a unit. Those changes belong to no unit, and their commits are listed as commits with no unit.
+
+### You are told that BuildKeel's check failed
+
+BuildKeel's hook, the small program that checks an edit before it is made, failed or could not start. The action went ahead, so edits since then were not held to the active unit or its files.
+
+1. Read the reason in the message: it comes with the next result of any BuildKeel tool, once.
+2. Run `/bk:status` to see what changed with no unit.
+3. If it says Node.js is missing or too old, see ["BuildKeel needs Node.js 20 or later"](#buildkeel-needs-nodejs-20-or-later).
+4. If it keeps failing, update or reinstall the plugin as your host's install page says.
 
 ### Agents can't be started
 

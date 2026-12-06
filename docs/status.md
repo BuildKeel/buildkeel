@@ -187,6 +187,8 @@ After the state, the work on it:
 
 A claim is released when its unit is finished or paused, or sooner on request: see [Release a claim](#2-release-a-claim). Releasing removes it from the claims branch too.
 
+The machine in a claim is your computer's name as it was when BuildKeel first ran there, kept in `~/.buildkeel/machine`, so a computer whose name changes with the network still finds its own claims. Releasing a claim also removes it where it was pushed under an earlier name.
+
 ### Gaps, suspects and pending numbers
 
 - **Coverage gaps**: approved stories that have no test plan, a test plan that is not approved yet, or a test plan that leaves acceptance criteria uncovered, including criteria added by a newer version of the story. No work under such a story can start.
@@ -296,7 +298,8 @@ How this repository is set up (the mode, the numbering, the templates): /bk:sett
 
 - **Open changes**: each with its progress, its files, whether it is in progress here or in another working tree, and what the consistency check finds in it (see [The spec tree and its artifacts](spec-tree.md#what-buildkeel-checks-in-a-change)). Archived and discarded changes are counted below them.
 - **Capability specs**: each at its version in force, the change that wrote it, and the open changes that alter it.
-- **Scenarios**: how many have a tagged test, then those with none (the gaps), those whose test fails, and those whose result is stale. Results are this working tree's. None of these ever stops anything.
+- **Scenarios**: how many have a tagged test, then those matched to an existing test and not tagged yet (they count as having one), those with none (the gaps), those whose test fails, and those whose result is stale. Results are this working tree's. None of these ever stops anything.
+- **Pull requests not looked up yet**: finished units whose pull requests BuildKeel's last look did not get to. Status itself never asks GitHub.
 - **Suspect**: tests, archived changes and open defects linked to a requirement, built against a capability version that a later one changed where they rely on it. See [When a requirement changes](change-impact.md).
 - **Defects**: each open one with what it is linked to (its change, the requirement it affects, or standalone) and where it came from, and those closed without a fix, with their reason. **Ad-hoc work**: the open ones.
 - **Commits with no unit**, as above, and the **commits of discarded changes**, with the reason each was discarded.

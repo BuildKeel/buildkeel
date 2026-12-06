@@ -32,7 +32,7 @@ Removing BuildKeel removes the plugin. It leaves your work as it is:
 
 - the spec tree, and `.buildkeel.yaml` in each repository: your work, committed with your code;
 - `.buildkeel/` in each repository: BuildKeel's local state, never committed, which you can delete;
-- `~/.buildkeel/`: your own settings, usage record and claims on this machine, and in Pi, its agents' sessions and the list of your models, which you can delete;
+- `~/.buildkeel/`: your own settings, usage record and claims on this machine, the list of your models on each host, and in Pi, its agents' sessions, which you can delete. For a folder BuildKeel is not set up in yet, a small file in `~/.buildkeel/sessions/` notes your session's model name and effort, so setup can show the defaults as they work out; it is removed after 7 days;
 - `.git/buildkeel.yaml` and `.git/buildkeel/` in each clone where BuildKeel is kept out of the repository: its pointer and local state, inside git's own folder, never committed;
 - the hook that stamps your own commits, in each repository where it was installed: turn stamping off before removing BuildKeel (ask Claude), or delete `.git/hooks/commit-msg` if BuildKeel wrote it.
 

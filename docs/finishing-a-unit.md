@@ -247,6 +247,7 @@ The done gate checks the unit before anything is written:
 - A story built without tasks has no open defect under it: each is finished, or closed without a fix. A task is not held up by its own defects; the story above it is.
 - Its review findings: a High or Medium finding neither fixed, parked nor rejected, or no final review by fresh reviewers, is reported by the review-findings check. That check has its own mode, warn by default, so it is shown and does not stop the finish unless your team sets it to block (see [Reviews and the fix loop](reviews.md)).
 - A task needs **at least one** passing test case, its own or its story's. A task with no test plan of its own, none of whose tests is tagged with a story test case, is refused: nothing shows its work is tested. Give it a test plan whose test cases cover the task, or tag a test with the story test case it delivers.
+- Every acceptance criterion is covered by a test case, in each test plan your process requires of the unit and of the work above it. The start gate checks the same, so this is found at the finish only when a criterion was added after the work started, such as a new version of the story. The message names the criterion and the fix: a test case for it, in a new version of the plan. It holds each task under that story, as it would hold a new task's start, and the story itself.
 
 When something is missing, nothing is written, and every reason is listed with what to do:
 

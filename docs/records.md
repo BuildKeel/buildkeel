@@ -60,6 +60,21 @@ Finishing a unit writes its completion record in the unit's `completions/` folde
 
 Finishing a change archives it: its files are frozen with the hash of each, the capability versions it wrote are recorded, and its completion record also holds the requirements it added or modified, the final review, and what the checks reported.
 
+**Pull requests.** Where the code repository is on GitHub and GitHub's CLI (`gh`) is installed and signed in, the completion record names the pull requests that hold the work's commits at the moment it is finished: number, title, state and link. Often there is none yet, and a record is never edited, so a pull request found later is a record of its own, in a `pull-requests/` folder beside `completions/`, and one more is written when it is merged or closed. The latest one is the one to read:
+
+```yaml title="pull-requests/20261203T184500Z-k3q8.yaml"
+unit: TK-001
+repo: payments-api
+foundAt: 2026-12-03T18:45:00Z
+pullRequests:
+  - number: 12
+    title: Add the reset endpoint
+    state: merged
+    url: https://github.com/acme/payments-api/pull/12
+```
+
+BuildKeel looks after a start, a finish, a pause or an approval, for work finished in the last 30 days whose records hold no pull request yet, or one not merged yet: at most ten units and about five seconds each time. It asks about the same piece of work at most once an hour, those waiting longest first. When the time runs out it records what it has found, and carries on from there the next time. To look now, ask Claude to "record the pull requests of TK-001", or of all finished work. `/bk:status` never asks GitHub: it names the finished units the last look did not get to. With no `gh`, no network, or a remote that is not on GitHub, nothing is said and nothing fails.
+
 The record stands on its own: after a squash merge replaces the commit IDs, it still says what was built, against which versions and with which results. Every field, with an example, is on [Finish](finishing-a-unit.md).
 
 ## Approvals in Full SDLC
@@ -82,7 +97,7 @@ When a requirement changes, work built against the earlier version becomes suspe
 
 Four properties hold for every record.
 
-- **Each record is a new file, written once.** Records are written by BuildKeel's own operations only, as the work goes, and never edited afterwards: a later decision is a new record that replaces the earlier one. In Claude Code, the lock gate stops the agent from changing them, and a change made with another tool is reported by validation and by the status overview.
+- **Each record is a new file, written once.** Records are written by BuildKeel's own operations only, as the work goes, and never edited afterwards: a later decision is a new record that replaces the earlier one. In Claude Code, the lock check stops the agent from changing them, and a change made with another tool is reported by validation and by the status overview.
 - **Two branches that add records merge without conflict.** A record's file name holds when it was written and a short random suffix, such as `20261101T183000Z-k3q8.md`, or when and who, such as `20261001T141200Z-jane-doe.yaml` for a completion record, so two branches write different files. A version of a glossary entry, a practice or a note on the code is named by its version and a suffix, such as `v2-k3q8.md`: when two branches each add the same version, both are kept and validation asks you to settle which one stands. When two re-pin decisions name different versions, the newer one counts.
 - **Every link names the version it was made against.** A parent is named with its version, such as `EP-01@v1`. An approval record names its parent's version, and the versions of what it pins, relates to or changes. A completion record names the versions in force above the unit and the documents it was built against. A spec change names the capability version it was written against (`base`), a reported defect names the requirement it affects at the version in force, such as `AUTH-R2@v2`, and a re-pin record names the version it moves from and to. That is what lets BuildKeel tell exactly what a change makes suspect.
 - **Every frozen file carries its hash.** Frozen copies, capability versions, the files of an archived change and the sources kept with version 0 are each checked against the hash in their record, so a file changed after it was written is reported.

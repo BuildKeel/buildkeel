@@ -173,7 +173,7 @@ From then on work goes through your stages, approvals and gates.
   - US-E001-TC4: scenario AUTH-R3-S1 of requirement AUTH-R3, added by CH-002 (AUTH v2)
   ```
 
-The capability specs, archived changes and the conversion's record stay in the tree, read-only: the lock gate refuses edits to them, and validation checks them as before.
+The capability specs, archived changes and the conversion's record stay in the tree, read-only: the lock check refuses edits to them, and validation checks them as before.
 
 **More:** [Choose a mode](modes.md), [Full SDLC mode in depth](how-full-sdlc-works.md), [Start on existing code](onboarding.md).
 

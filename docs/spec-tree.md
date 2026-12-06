@@ -72,6 +72,7 @@ Each artifact has its own directory, named by its ID, holding its working file. 
 | `approvals/` | One approval record per approved version, such as `v1.yaml`, and `v1-pending.yaml` for an approval made while its number could not be assigned (see [Full SDLC mode in depth](how-full-sdlc-works.md#approval-and-locking)) |
 | `sources/` | For version 0: each source it was drafted from, kept as it was read, and frozen with it (see [Full SDLC mode in depth](how-full-sdlc-works.md#version-0)) |
 | `completions/` | One record each time the work is finished |
+| `pull-requests/` | One record when a pull request holding the work's commits is found after the finish, and one more when it is merged or closed |
 | `closed.yaml` | For a defect closed without a fix: why, who closed it and when (see [Small fixes, defects and spikes](defects-and-adhoc.md)) |
 | `repins/` | One record each time someone confirms the artifact, or in a test plan one of its test cases, is still valid after what it was built against changed |
 | `notes/` | The working notes of the work on it, one file each time they are saved |

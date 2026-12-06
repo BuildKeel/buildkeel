@@ -48,7 +48,7 @@ Full SDLC follows your team's chain of stages, from business idea down, with app
 | **Drafting** | `/bk:capture` drafts a whole change from a conversation; `/bk:new` drafts a change or one file of an open change | `/bk:capture` drafts what your process needs, level by level; `/bk:new` drafts one artifact or breaks a parent down |
 | **Approvals** | None: everything stays editable until a change is finished | Each artifact is approved, one at a time or a whole plan in one review, and its approved version is locked |
 | **Editing** | Every file of an open change can be edited at any time, with no new version | An approved artifact is locked; a change to it becomes a draft of its next version |
-| **Gates** | Only the lock gate, which protects finished records | Approve, start, done and lock, each set to block, warn or off |
+| **Gates** | None. The lock check protects finished records | Approve, start and done, each set to block, warn or off. The lock check protects approved versions and records |
 | **The unit of work** | A change, whose tasks are checkboxes inside it; defects; ad-hoc units | A task, or a story with no tasks; defects; ad-hoc units |
 | **Starting work** | `/bk:build CH-012` starts it at once; no gate runs | `/bk:build TK-047` starts it once the start gate passes: everything above it approved and current |
 | **Context for Claude** | The change's proposal, spec changes, design and tasks, each capability it touches at the version in force, its open defects and linked code | The task, its story and acceptance criteria, the epic, the business idea, the test cases that apply, open defects and linked code |

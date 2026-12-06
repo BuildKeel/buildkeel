@@ -4,7 +4,7 @@ BuildKeel works through a process: a chain of stages from a business idea down t
 
 ## Before you start
 
-You need a Full SDLC spec tree, or one you are about to create with `/bk:init`. A Spec-driven tree has no stages: only its numbering and its lock gate can change (see [ID prefixes](#id-prefixes)). To see the process you have now, run `/bk:settings`: see [Change your configuration](configuration.md#1-see-what-you-have-now).
+You need a Full SDLC spec tree, or one you are about to create with `/bk:init`. A Spec-driven tree has no stages: only its numbering and its lock check can change (see [ID prefixes](#id-prefixes)). To see the process you have now, run `/bk:settings`: see [Change your configuration](configuration.md#1-see-what-you-have-now).
 
 > **Nothing is written before you agree.** At setup, Claude shows the whole process as a table before anything is written. After setup, BuildKeel never changes the process itself: you change `buildkeel.yaml`, and commit it.
 
@@ -285,20 +285,21 @@ Each one names a stage or a kind of your process; validation reports one that is
 
 ### Gate modes
 
-BuildKeel checks your work at four gates:
+BuildKeel checks your work at three gates:
 
 | Gate | Checks |
 |---|---|
 | `approve` | before an artifact is approved: it follows its template, and its parent is approved |
 | `start` | before work starts: everything above the unit is approved and not suspect, and the documents the process requires are approved, with a test plan that leaves no gaps |
 | `done` | before a unit is finished: its test cases pass |
-| `lock` | before the agent edits approved versions and records |
 
 Each gate has a mode:
 
 - `block` (the default): a failing check stops the action, and BuildKeel says what to do about it.
-- `warn`: the action goes ahead, and each failing check is shown with what to do about it. For the lock gate, the edit goes ahead and the agent is told afterwards; validation and `/bk:status` report the changed file.
+- `warn`: the action goes ahead, and each failing check is shown with what to do about it.
 - `off`: the gate is not checked.
+
+The lock check is not a gate, and works in both modes: it stops the agent from editing approved versions and records directly. It is set beside the gates, as `lock`, with the same three modes. On `warn`, the edit goes ahead and the agent is told afterwards; validation and `/bk:status` report the changed file.
 
 ```yaml
 process:
@@ -307,7 +308,7 @@ process:
     lock: block
 ```
 
-A gate's mode is read from `buildkeel.yaml` each time the gate runs, so a change applies from the next action. If the process has a problem, every gate blocks until it is fixed. A Spec-driven tree's only gate is the lock gate. The done gate's TDD and review-findings checks have modes of their own: see [Feature switches](settings.md#every-setting).
+A gate's mode is read from `buildkeel.yaml` each time the gate runs, so a change applies from the next action. If the process has a problem, every gate blocks until it is fixed, and so does the lock check. A Spec-driven tree has no gates, only the lock check. The done gate's TDD and review-findings checks have modes of their own: see [Feature switches](settings.md#every-setting).
 
 A spec tree that is behind its remote is never a reason to stop: BuildKeel always warns about it, whatever the gate's mode, even with the gate off.
 

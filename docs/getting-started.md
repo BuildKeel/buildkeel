@@ -22,6 +22,8 @@ You need BuildKeel installed in Claude Code, Codex, Pi, Cursor or Antigravity. S
 
 ### What each question means
 
+**The models for BuildKeel's agents.** Setup shows what each of BuildKeel's agents runs on by default in your session: your session's own model, with the final reviewers one effort level up. Press Enter to take **Keep the defaults**, or choose **Choose models now** to pick a model and effort for each kind of work. You are asked once on each host you use, not in every repository, and `/bk:models` changes your choice at any time. See [Models and effort per role](models.md).
+
 **Whether to keep BuildKeel out of this repository.** Choose how the code repository shows BuildKeel:
 
 - **Keep BuildKeel out of this repository**, the default. Nothing in the repository names BuildKeel: no file, no hook, no `.gitignore` line, and no line naming it in commits. When you release your product, its code shows no trace of BuildKeel. Its pointer to the spec tree and its local state are kept inside the clone's own `.git` folder, which git never commits. Commits name the work by its ID, as they would a ticket: `Refs: TK-047`, or `Refs: CH-004 task 1.2` for one task of a change. Branches are named `TK-047-reset-endpoint`. Test names carry test-case IDs, such as `[US-012-TC3]`. The spec tree lives in a repository of its own, and each clone of this repository is pointed at it once.
@@ -57,7 +59,8 @@ The spec tree follows Spec-driven: capability specs say how the system behaves, 
 | task | task | TK-001 | nothing |
 Documents that can be attached at any stage: test plan and design document.
 Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story.
-Gates: approve block, start block, done block, lock block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Gates: approve block, start block, done block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
 A task's own test plan is recorded as it is saved, not approved.
 ```
 

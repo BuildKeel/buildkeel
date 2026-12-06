@@ -1,6 +1,6 @@
 {
   "name": "bk",
-  "version": "0.7.2",
+  "version": "0.9.0",
   "description": "Keeps requirements, tests and code connected, from the business idea down to the commit, and gives the agent that full picture before it writes anything.",
   "author": {
     "name": "BuildKeel"

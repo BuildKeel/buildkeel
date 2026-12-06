@@ -267,6 +267,12 @@ matchedAt: 2026-10-03T10:02:11Z
 
 A matched test's result counts for its test case like a tagged test's, in the done gates too. When work under the story changes a matched test, Claude adds the test case's ID to its name. For how matches are kept, broken matches and the untested-behavior report, see [Tests and traceability](test-plans.md).
 
+### In Spec-driven
+
+Existing tests are matched to **scenarios**, the same way. After an area's capability specs are saved, Claude runs the tests, proposes which existing test checks which scenario, and records each match once you confirm the table. Then it shows the scenarios that still have no test, and the tests that check no stated behavior.
+
+A scenario's match is kept beside its capability, such as `capabilities/BILL/matches/BILL-R1-S1.yaml`, in the same form as the file above, with the scenario's ID as its `testCase`. A matched test's result counts for its scenario in `/bk:status` and when a change is finished, so the scenario is no longer listed as having no tagged test. When a later change touches a matched test, Claude adds the scenario's ID to its name, and the match is dropped when that change is finished. A matched test that is renamed or removed is listed in `/bk:status` under **Broken test matches**, and its scenario counts as having no test again once the match is dropped. A scenario of a capability that an open change adds is not matched: its tests are new, so they carry the ID in their name.
+
 ## Filling in later
 
 Sections left empty are listed when you run `/bk:onboard`, with what each artifact lacks:

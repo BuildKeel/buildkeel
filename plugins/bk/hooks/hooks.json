@@ -34,6 +34,16 @@
         ]
       },
       {
+        "matcher": "mcp__plugin_bk_buildkeel__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/bk-launch\" hook --host claude-code",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "Bash",
         "hooks": [
           {

@@ -35,7 +35,7 @@ You can start a command by typing it, or by asking in your own words, such as "l
 
 **What it does.** Sets up BuildKeel in this repository, with a new spec tree or an existing one. It asks one question at a time and lists every file and setting it will add before anything is written.
 
-**What you can type.** The path of an existing spec tree, such as `/bk:init ../payments-specs`. Before any question, it checks that the folder is a git repository, and offers **Run git init for me** (the default) or **Stop** when it is not. Typed on its own, it asks where the spec tree lives: **In this repository**, **An existing spec tree** or **A new spec repository**, with Claude's recommendation first. For a new spec tree, it then asks for the mode: **Spec-driven** (the default) or **Full SDLC**. Then it asks about stamping your own commits: **Stamp my commits** (the default) or **Don't stamp them**.
+**What you can type.** The path of an existing spec tree, such as `/bk:init ../payments-specs`. Before any question, it checks that the folder is a git repository, and offers **Run git init for me** (the default) or **Stop** when it is not. It then shows the models BuildKeel's agents run on by default in your session, and asks **Keep the defaults** (the default) or **Choose models now**, once per person on each host. It asks whether to keep BuildKeel out of the repository. Typed on its own, it asks where the spec tree lives: **In this repository**, **An existing spec tree** or **A new spec repository**, with Claude's recommendation first. For a new spec tree, it then asks for the mode: **Spec-driven** (the default) or **Full SDLC**. Then it asks about stamping your own commits: **Stamp my commits** (the default) or **Don't stamp them**.
 
 **In Full SDLC.** It shows the default process as a table, gates included, and asks whether to use it as it is or how your team works, in your own words. It then asks about each topic your answer left out, one at a time, shows the whole process again, and asks whether to go ahead, change something, or stop. Each stage, kind or document you added then gets a template: **Claude drafts it** (the default) or **I'll provide a file**. See [Process: stages, kinds and documents](process-and-templates.md).
 
@@ -63,7 +63,7 @@ The spec tree follows Spec-driven: capability specs say how the system behaves, 
 
 ## /bk:new
 
-**What it does.** Drafts one artifact, breaks a parent down into drafts of its children, or records a defect. After each save, Claude tells you what the draft still lacks.
+**What it does.** Drafts one artifact, breaks a parent down into drafts of its children, or records a defect. After each save, Claude tells you what the draft still lacks. When it drafts a test plan, or a change's scenarios, edge-case suggestions propose the cases nobody has written yet, as in `/bk:capture`, by your team's setting.
 
 **What you can type.** The type, the parent and what to draft, such as `/bk:new story EP-01`, `/bk:new stories from EP-01` or `/bk:new defect TK-001`. Typed on its own, it asks what to draft, with examples: **Suggest what to draft next** (the default) or **Type what to draft**.
 
@@ -198,7 +198,7 @@ Spec repo: up to date at the last check (2026-10-01T09:00:00Z). Not pushed yet: 
 
 **What you can type.** Nothing: `/bk:settings` takes no arguments and asks nothing first. You can also ask in words, such as "what's our process?".
 
-**In Spec-driven.** It shows the numbering (changes, requirements and scenarios, defects and ad-hoc units) and the lock gate, and the templates of capability specs, a change's files, defects and ad-hoc units.
+**In Spec-driven.** It shows the numbering (changes, requirements and scenarios, defects and ad-hoc units) and the lock check, and the templates of capability specs, a change's files, defects and ad-hoc units.
 
 **In Full SDLC.** It shows the process table setup showed, with the documents each stage requires, the gates and task test plans, and the template of each stage, kind and document.
 
@@ -208,7 +208,7 @@ To change a setting, edit `buildkeel.yaml` or `templates/` in the spec tree and 
 
 ## /bk:models
 
-**What it does.** Chooses the model and effort for each of BuildKeel's agents, on the host you use, from the models you can use there: Fable, Opus, Sonnet or Haiku in Claude Code; the conversation's model, pro or flash in Antigravity; in Pi, the models your keys and subscriptions give you; in Codex and Cursor, the models your sign-in or plan gives you. It asks in six groups: the implementer, the reviewers after each task, the final reviewers, the planning agents, the note checker, and the Principal handoff round. Each question offers the current choice first and "Same as the previous group" next, so Enter keeps going; "Each one separately" asks a group's agents one by one. Then it shows one table and saves it once you agree. `/bk:init` offers the same step at its end.
+**What it does.** Chooses the model and effort for each of BuildKeel's agents, on the host you use, from the models you can use there: Fable, Opus, Sonnet or Haiku in Claude Code; the conversation's model, pro or flash in Antigravity; in Pi, the models your keys and subscriptions give you; in Codex and Cursor, the models your sign-in or plan gives you. It asks in six groups: the implementer, the reviewers after each task, the final reviewers, the planning agents, the note checker, and the Principal handoff round. Each question offers the current choice first and "Same as the previous group" next, so Enter keeps going; "Each one separately" asks a group's agents one by one. Then it shows one table and saves it once you agree. `/bk:init` asks the same thing as its second step, with keeping the defaults first.
 
 **What you can type.** Nothing: `/bk:models` takes no arguments. It starts only when you type it.
 

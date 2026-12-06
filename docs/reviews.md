@@ -115,6 +115,8 @@ Review packages for TK-001:
 
 The break-it agent also gets a worktree of its own, a second checkout of the code as it is, where it writes and runs its tests. The dependency folders your main checkout has installed, such as `node_modules`, are linked into it, so its tests run without an install (see [Installed dependencies in worktrees](tdd.md#installed-dependencies-in-worktrees)). Its tests are never committed, and the worktree is removed once its review is recorded.
 
+The break-it agent works only in that worktree. On Codex, Cursor and Pi, BuildKeel refuses an edit of its outside the worktree, and a shell command that plainly writes outside it; this guards against mistakes and is not a sandbox. On Claude Code it is held by its own list of tools and its instructions, and on Antigravity by its instructions.
+
 Reviewers change nothing: no file, branch or commit.
 
 ### Verdicts and severities

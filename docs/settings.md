@@ -44,7 +44,7 @@ A setting you leave out takes its default. A setting that cannot be read, such a
 | Review: code quality | `reviews.code-quality` | on, off | on | both |
 | Review: break-it | `reviews.break-it` | on, off | on | both |
 | Review after each task | `reviews.each-task` | on, off | on | both |
-| Models and effort per role | `agents.roles`: a tier for each of the ten roles | inherit, or a tier | inherit for the implementer, standard for the rest | both |
+| Models and effort per role | `agents.roles`: a tier for each of the ten roles | a tier, or inherit | principal for the two final reviewers, standard for the rest | both |
 | Tiers | `agents.tiers` | a model and an effort per host | standard, principal | both |
 | Principal handoff | `agents.handoff` | `tier`: a tier, or none; `after`: failed fix rounds, 1 or more | principal, after 2 | both |
 | Threads | `continuity.threads` | off, ask, auto | ask | both |
@@ -52,7 +52,7 @@ A setting you leave out takes its default. A setting that cannot be read, such a
 | Learning loop | `continuity.learning-loop` | on, off | on | both |
 | Test file patterns | `tests.paths`: patterns besides the usual ones | a list | none | both |
 | Gates | `gates.approve`, `gates.start`, `gates.done` | block, warn, off | block | Full SDLC |
-| Lock gate | `gates.lock` | block, warn, off | block | both |
+| Lock check | `gates.lock` | block, warn, off | block | both |
 | The done gate's review-findings check | `gates.review-findings` | block, warn, off | warn | Full SDLC |
 | Stamping your own commits | asked at setup, changed by asking Claude | on, off | on | both |
 | Usage stats | `/bk:stats on`, `off`, `delete`, `export` | on, off | on | both, per person |
@@ -146,7 +146,7 @@ How setup treats each mode's settings is in [Spec-driven mode in depth](how-spec
 
 ### Agents and models
 
-The implementer runs with your session's model and effort (`inherit`), and the other nine roles, each a check, on the standard tier, unless you give a role another tier. The roles are `implementer`, `spec-reviewer`, `quality-reviewer`, `final-spec-reviewer`, `final-quality-reviewer`, `break-it`, `readiness-readers`, `edge-cases`, `designers` and `note-checker`. Two tiers are built in, *standard* and *principal*, and you can change them or add your own:
+Every role runs on the standard tier, and the two final reviewers on the principal tier, unless you give a role another tier. Both tiers use the session's model: the standard tier at the session's effort, never below medium, and the principal tier one level above it, never below high. The roles are `implementer`, `spec-reviewer`, `quality-reviewer`, `final-spec-reviewer`, `final-quality-reviewer`, `break-it`, `readiness-readers`, `edge-cases`, `designers` and `note-checker`. Two tiers are built in, *standard* and *principal*, and you can change them or add your own:
 
 ```yaml
 process:
@@ -161,7 +161,7 @@ See [Models and effort per role](models.md).
 
 ### Gates
 
-In Full SDLC, the approve, start, done and lock gates each have a mode: `block` (the default), `warn` or `off`. See [Gate modes](process-and-templates.md#gate-modes). A Spec-driven tree's only gate is the lock gate, with the same modes.
+In Full SDLC, the approve, start and done gates each have a mode: `block` (the default), `warn` or `off`. See [Gate modes](process-and-templates.md#gate-modes). The lock check, in both modes, is set beside them as `gates.lock`, with the same modes. A Spec-driven tree has no gates.
 
 ## Personal settings
 

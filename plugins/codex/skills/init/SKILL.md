@@ -18,11 +18,18 @@ Before any question, call `manage` with `action: "init"` and nothing else. It on
 - When it says the folder is not a git repository, ask before anything else, with BuildKeel's `ask` tool (`mcp__buildkeel__ask`), so the user can pick an answer: **Run git init for me** (the default) or **Stop**. Only when the user agrees, call `manage` with `action: "init"`, `apply: true` and nothing else: it runs `git init`, so never run it yourself. Then say in one line that `git init` ran, before the next question. Ask nothing else until this is settled.
 - When it says the repository is already set up, show that, and stop.
 
-## 2. Keep BuildKeel out of this repository?
+## 2. Models for the agents
+
+Call `query` with `view: "models"`. It works before the repository is set up.
+
+- When it says the user has answered this step here before, show their choices in one line, as it gives them, and go on: do not ask.
+- Otherwise show its "Now" list as it is, in your reply as normal text: the defaults, as they work out in this session. Say in one line that choosing a model for each kind of work is what this step is for, and that $bk:models changes it at any time. Then ask, with BuildKeel's `ask` tool (`mcp__buildkeel__ask`): **Keep the defaults** (the default, listed first) or **Choose models now**. When they keep the defaults, call `manage` with `action: "models"`, no `models` and `apply: true`, which notes the answer so it is not asked again. When they choose, go on as $bk:models does, and save with `apply: true` once they agree to the table.
+
+## 3. Keep BuildKeel out of this repository?
 
 Explain in two lines: kept out, nothing in this repository names BuildKeel (no file, no hook, no line in commits), so the product can be released with no trace of it; the plan lives in a spec repository of its own, and each clone of this repository is pointed at it once with $bk:init. Set up in the repository, `.buildkeel.yaml` and a `.gitignore` line are committed, so teammates are set up by cloning, and commits carry a `BuildKeel-Unit` line. Ask, with BuildKeel's `ask` tool (`mcp__buildkeel__ask`): **Keep BuildKeel out of this repository** (the default, listed first) or **Set it up in the repository, for the team**. Pass `keepOut: false` in every call to `manage` below only when they choose the second.
 
-## 3. Where the spec tree lives
+## 4. Where the spec tree lives
 
 If the user gave a path above, use it as an existing spec tree and skip this question; if `manage` then reports there is no spec tree there, ask whether to create a new spec repository at that path instead. Otherwise ask, in the order the first `manage` call gave, which follows whether this repository has a remote:
 
@@ -30,7 +37,7 @@ If the user gave a path above, use it as an existing spec tree and skip this que
 - **In this repository**, in a `specs/` folder, only when BuildKeel is set up in the repository: first then when this repository has no remote, labeled for trying BuildKeel out, with a line that $bk:migrate can move it to a repository of its own later. Kept out, do not offer it: a new spec repository is first, as a folder beside this one, such as `../<this repository's name>-specs`.
 - **An existing spec tree**, usually its own repository shared by several code repositories. Ask for its local path. If it is not cloned yet, tell the user to clone it first.
 
-## 4. The mode
+## 5. The mode
 
 For a new spec tree only: an existing tree keeps its own, and `manage` says which. Ask, with a line on each:
 
@@ -39,13 +46,13 @@ For a new spec tree only: an existing tree keeps its own, and `manage` says whic
 
 Pass the choice as `mode` (`spec-driven` or `full-sdlc`) in every call to `manage` below.
 
-## 5. Stamping their own commits
+## 6. Stamping their own commits
 
 Only when BuildKeel is set up in the repository; kept out, skip this step: no hook is installed, and commits carry the work's ID as `Refs: <id>`. Explain: while a unit of work is active, BuildKeel adds a line `BuildKeel-Unit: <id>` to commits the agent makes. Stamping is on by default: setup installs a git hook that adds the same line to commits they make themselves, for example in a terminal. It changes nothing when no unit is active, and can be turned off later, which uninstalls the hook. If the repository already manages its git hooks with another tool, nothing is installed and BuildKeel shows the lines to add. Ask, with BuildKeel's `ask` tool (`mcp__buildkeel__ask`): **Stamp my commits** (the default, listed first) or **Don't stamp them**. Pass `stampCommits: false` only when they turn it off.
 
 Then call `manage` with `action: "init"`, the `location` (`this-repo`, `existing` or `new-repo`), the `path` if there is one, `keepOut: false` when they chose to set it up in the repository, `stampCommits` and, for a new tree, `mode`, without `apply`. Show the list it returns, as it is, in your reply as normal text.
 
-## 6. The process, for a new Full SDLC spec tree
+## 7. The process, for a new Full SDLC spec tree
 
 Topics for this step, in this order:
 
@@ -54,7 +61,7 @@ Topics for this step, in this order:
 - **prefixes**: the ID prefix and digits of each stage and kind, such as `US-001`, `FEAT-0001` or `PROJ-12`.
 - **documents**: what each stage and kind needs approved before work under it starts: a test plan, a design document, or a document of the team's own, such as a security review.
 - **test-plans**: whether a task's own test plan is recorded as it is saved (the default) or approved like any other plan.
-- **gates**: each gate's mode: block stops the action, warn lets it go ahead with a warning, off skips the check. The approve gate checks an artifact before it is approved: it follows its template, and its parent is approved. The start gate checks before work starts: everything above the unit is approved and not suspect, and its required documents are approved. The done gate checks before a unit is finished: its test cases pass. The lock gate checks before the agent edits approved versions and records.
+- **gates**: each gate's mode: block stops the action, warn lets it go ahead with a warning, off skips the check. The approve gate checks an artifact before it is approved: it follows its template, and its parent is approved. The start gate checks before work starts: everything above the unit is approved and not suspect, and its required documents are approved. The done gate checks before a unit is finished: its test cases pass. The lock check is set beside the gates, under the name lock, with the same modes: it stops the agent from editing approved versions and records directly.
 
 Work from the topics listed for this step. The user may answer in their own words, several topics at once or part of one. After each answer, say which topics it settled, with what you understood for each, and which are left; then ask the next one left, one topic per message. Where a topic has a default, list keeping it first, naming its actual value, and give examples where they help. Anything you work out that the user did not say is a proposal: ask it as that topic's question, with it as the default, and never use it without the user's answer. Ask about an unclear answer; name a conflicting one beside the earlier answer and ask which holds. Never guess. When every topic is settled, show all of it, as a review.
 
@@ -72,7 +79,7 @@ When no topic is left, call `manage` again without `apply` and show the whole ta
 
 Pass each agreed template in `templates`, by type, and call `manage` again without `apply`: it checks each one. Nothing is written until every template the list names is given and passes.
 
-## 7. Numbering, for a new Spec-driven spec tree
+## 8. Numbering, for a new Spec-driven spec tree
 
 Topics for this step: **numbering**, how the tree's IDs read.
 
@@ -80,18 +87,14 @@ Work from the topics listed for this step. The user may answer in their own word
 
 The list shows the tree's IDs, each with an example: changes, capability codes, requirements, scenarios, defects and ad-hoc units. Show them as they are, then ask in plain text whether to keep them (the default) or change them, with examples of other numbering, such as `RFC-0012` or `PROJ-12` for changes, or `AUTH-REQ1` for requirements. A change of change, defect or ad-hoc prefix or digits goes in `process`, such as `{ change: { prefix: RFC, width: 4 } }`; a change of the letters in requirement or scenario IDs goes in `markers`. Call `manage` again without `apply` with them, show the IDs it returns, and ask the user to confirm them. Pass `settled: ["numbering"]` once they keep or confirm the numbering.
 
-## 8. Confirm and set up
+## 9. Confirm and set up
 
 Show the last list `manage` returned in full and ask whether to set up with it, change something or stop. An existing spec tree keeps its own process and numbering: just ask the user to confirm the list. Show it in full in your reply, as normal text: the document, table or list itself. End the message with your question in plain text, and take the user's next message as the answer. Never put what you show inside your question tool.
 
 Only when the user confirms, call `manage` again with the same values (the same `process`, `settled`, `templates` and `markers`, when there are any) and `apply: true`. Show the result as it is, including any lines the user must add to their hook manager, and, for a new spec repository, that it needs a remote and a push before others can use it.
 
-## 9. The guide
+## 10. The guide
 
 For a Spec-driven tree, new or existing, the result asks it. Ask **Guide me through my first change** (the default) or **Jump right in**, and record the answer with `manage`, `action: "guide"`, `guide: "on"` or `"off"`.
-
-## 10. Models for the agents
-
-Last, and optional: offer to choose the models for BuildKeel's agents. Call `query` with `view: "models"`, and ask, with BuildKeel's `ask` tool (`mcp__buildkeel__ask`), as its last line says: **Keep the defaults** first, then **Choose models now**; where the result says choosing comes first (on Pi), **Choose models now** first. If the user chooses models, go on as $bk:models does. Keeping the defaults changes nothing.
 
 Do not create or edit any BuildKeel files yourself; the `manage` tool does all of it. If `manage` reports a problem, show it with its fix and ask how to continue.

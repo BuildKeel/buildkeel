@@ -295,16 +295,16 @@ process:
     each-task: on               # on | off
   agents:
     roles:
-      implementer: inherit      # inherit, or a tier: standard, principal, or your own
-      spec-reviewer: inherit
-      quality-reviewer: inherit
-      final-spec-reviewer: inherit
-      final-quality-reviewer: inherit
-      break-it: inherit
-      readiness-readers: inherit
-      edge-cases: inherit
-      designers: inherit
-      note-checker: inherit
+      implementer: standard     # a tier: standard, principal, or your own; or inherit
+      spec-reviewer: standard
+      quality-reviewer: standard
+      final-spec-reviewer: principal
+      final-quality-reviewer: principal
+      break-it: standard
+      readiness-readers: standard
+      edge-cases: standard
+      designers: standard
+      note-checker: standard
     handoff: { tier: principal, after: 2 }         # tier: none turns it off
   continuity:
     threads: ask                # off | ask | auto
@@ -330,12 +330,14 @@ TDD is reported when a change is finished, or off, and review findings are repor
 
 ### Agents and tiers
 
-Each of the ten roles an agent plays, from the implementer to the note checker, runs with the session's model and effort (`inherit`) unless you give it a tier. Two tiers are ready to use, and you can change them or add your own under `agents.tiers`:
+Each of the ten roles an agent plays, from the implementer to the note checker, runs on a tier: the standard tier by default, and the principal tier for the two final reviewers and Principal handoff's round. Each person can choose their own models with `/bk:models`. Two tiers are ready to use, and you can change them or add your own under `agents.tiers`:
 
-| Tier | Claude Code | Antigravity | Pi | Codex | Cursor |
-|---|---|---|---|---|---|
-| standard | Sonnet at medium effort | `flash` | the session's model, thinking `medium` | the session's model, effort `medium` | the session's model |
-| principal | Opus at high effort | the conversation's model | the session's model, thinking `high` | the session's model, effort `high` | the session's model |
+| Tier | Model | Effort |
+|---|---|---|
+| standard | the session's | the session's, never below medium |
+| principal | the session's | one level above the session's, never below high |
+
+They are the same on every host, as far as the host lets an agent's effort be set: see [Models and effort per role](models.md).
 
 ```yaml
 process:

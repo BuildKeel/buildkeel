@@ -240,7 +240,8 @@ Setup now lists every file and setting it would add, and ends with BuildKeel's d
 | task | task | TK-001 | nothing |
 Documents that can be attached at any stage: test plan and design document.
 Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story.
-Gates: approve block, start block, done block, lock block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Gates: approve block, start block, done block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
 A task's own test plan is recorded as it is saved, not approved.
 ```
 
@@ -293,20 +294,21 @@ You can require different documents of each stage or kind, rename the built-in o
 
 **Test plans for tasks.** Every story's test plan is approved. A task can also have a test plan of its own, for tests that are none of its story's test cases, such as the tests of a building block like a database client. By default a task's own plan is **recorded** as it is saved, with no approval, since the task itself was approved. Choose **approved** if your team wants every test plan reviewed.
 
-**Gates.** BuildKeel checks your work at four gates:
+**Gates.** BuildKeel checks your work at three gates:
 
 | Gate | Checks |
 |---|---|
 | approve | before an artifact is approved: it follows its template, and its parent is approved |
 | start | before work starts: everything above the unit is approved and not suspect, and its required documents are approved |
 | done | before a unit is finished: its test cases pass |
-| lock | before the agent edits approved versions and records |
 
 Each gate has a mode:
 
 - **block**, the default: a failing check stops the action, with what to do about it. Choose it when you want the process to hold.
 - **warn**: the action goes ahead, and each failing check is shown. Choose it while your team tries BuildKeel out, or adopts it a little at a time.
 - **off**: the gate is not checked. Choose it only for a check your team does elsewhere.
+
+The lock check is not a gate: it stops the agent from editing approved versions and records directly, in both modes, and has the same three modes, set beside the gates as `lock`.
 
 Many teams start with every gate on warn and move them to block once the team is used to the flow. The done gate also has two checks with modes of their own, warn by default: the TDD check and the review-findings check. See [Settings left at their defaults](#settings-left-at-their-defaults).
 
@@ -337,7 +339,8 @@ When no topic is left, Claude shows the whole process in the same layout as the 
 | task | task | TK-001 | nothing |
 Documents that can be attached at any stage: test plan and design document.
 Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story.
-Gates: approve block, start block, done block, lock block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Gates: approve block, start block, done block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
 A task's own test plan is recorded as it is saved, not approved.
 
 What each stage and kind the team added means:
@@ -408,16 +411,16 @@ process:
     each-task: on               # on | off
   agents:
     roles:
-      implementer: inherit      # inherit, or a tier: standard, principal, or your own
-      spec-reviewer: inherit
-      quality-reviewer: inherit
-      final-spec-reviewer: inherit
-      final-quality-reviewer: inherit
-      break-it: inherit
-      readiness-readers: inherit
-      edge-cases: inherit
-      designers: inherit
-      note-checker: inherit
+      implementer: standard     # a tier: standard, principal, or your own; or inherit
+      spec-reviewer: standard
+      quality-reviewer: standard
+      final-spec-reviewer: principal
+      final-quality-reviewer: principal
+      break-it: standard
+      readiness-readers: standard
+      edge-cases: standard
+      designers: standard
+      note-checker: standard
     handoff: { tier: principal, after: 2 }         # tier: none turns it off
   continuity:
     threads: ask                # off | ask | auto
@@ -441,12 +444,14 @@ process:
 - **Heads-up notes** at the start of a unit, and the **Learning loop**, which looks for patterns in the records at finish and in status.
 - **Test file patterns**, for tests outside the usual places. See [TDD evidence](tdd.md).
 
-**Agents.** Each of the ten roles an agent plays, from the implementer to the note checker, runs with the session's model and effort (`inherit`) unless you give it a tier. Two tiers are ready to use, and you can change them or add your own under `agents.tiers`:
+**Agents.** Each of the ten roles an agent plays, from the implementer to the note checker, runs on a tier: the standard tier by default, and the principal tier for the two final reviewers and Principal handoff's round. Each person can choose their own models with `/bk:models`. Two tiers are ready to use, and you can change them or add your own under `agents.tiers`:
 
-| Tier | Claude Code | Antigravity | Pi | Codex | Cursor |
-|---|---|---|---|---|---|
-| standard | Sonnet at medium effort | `flash` | the session's model, thinking `medium` | the session's model, effort `medium` | the session's model |
-| principal | Opus at high effort | the conversation's model | the session's model, thinking `high` | the session's model, effort `high` | the session's model |
+| Tier | Model | Effort |
+|---|---|---|
+| standard | the session's | the session's, never below medium |
+| principal | the session's | one level above the session's, never below high |
+
+They are the same on every host, as far as the host lets an agent's effort be set: see [Models and effort per role](models.md).
 
 ```yaml
 process:
@@ -494,7 +499,8 @@ repos:
 | task | task | TK-001 | nothing |
 Documents that can be attached at any stage: test plan and design document.
 Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story.
-Gates: approve block, start block, done block, lock block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Gates: approve block, start block, done block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
 A task's own test plan is recorded as it is saved, not approved.
 ```
 
@@ -534,7 +540,8 @@ process:
 | task | task | TK-001 | nothing |
 Documents that can be attached at any stage: test plan and design document.
 Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story or a feature.
-Gates: approve block, start block, done block, lock block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Gates: approve block, start block, done block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
 A task's own test plan is recorded as it is saved, not approved.
 
 What each stage and kind the team added means:
@@ -546,7 +553,7 @@ A kind's `requires` defaults to its stage's: enhancements need a test plan, as u
 
 ### An added stage, a document, and warning gates
 
-A feature level between epics and stories, a security review required of every epic, and every gate but the lock gate on warn while the team tries BuildKeel out. Setup settles two templates: `templates/feature.md` and `templates/security-review.md`.
+A feature level between epics and stories, a security review required of every epic, and every gate on warn, with the lock check still blocking, while the team tries BuildKeel out. Setup settles two templates: `templates/feature.md` and `templates/security-review.md`.
 
 ```yaml
 format: 5
@@ -584,7 +591,8 @@ process:
 | task | task | TK-001 | nothing |
 Documents that can be attached at any stage: test plan, design document and security review.
 Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story.
-Gates: approve warn, start warn, done warn, lock block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Gates: approve warn, start warn, done warn (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
 A task's own test plan is recorded as it is saved, not approved.
 
 What each stage and kind the team added means:
@@ -752,7 +760,7 @@ The agent cannot edit, in Claude Code:
 - the sources kept with an approved version 0, in `sources/`;
 - the file of an approved artifact that has no new version open, or whose number is pending.
 
-An attempt is blocked, and the agent is told to save a new version instead. This is the lock gate. Edits made with other tools are not prevented. They are detected: ask Claude to validate the spec tree.
+An attempt is blocked, and the agent is told to save a new version instead. This is the lock check. Edits made with other tools are not prevented. They are detected: ask Claude to validate the spec tree.
 
 ### Validating the spec tree
 

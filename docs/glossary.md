@@ -62,7 +62,7 @@ The words BuildKeel uses, in alphabetical order, each with a short definition an
 
 **Full SDLC.** The mode with your team's chain of stages, by default business idea, epic, story and task, with approvals and gates. See [Choose a mode](modes.md).
 
-**Gate.** A check on work: the approve, start and done gates check approvals before work starts and evidence before it finishes, and the lock gate guards approved files. Each gate blocks, warns or is off. See [Process: stages, kinds and documents](process-and-templates.md).
+**Gate.** A check on work: the approve, start and done gates, in Full SDLC, check approvals before work starts and evidence before it finishes. Each gate blocks, warns or is off. See [Process: stages, kinds and documents](process-and-templates.md).
 
 **Glossary.** The team's terms, each with its definition and the words to avoid in its place. It changes by agreement in the conversation, and every version is kept. See [The playbook](glossary-practices-adrs.md).
 
@@ -74,7 +74,7 @@ The words BuildKeel uses, in alphabetical order, each with a short definition an
 
 **Learning loop.** At finish and in status, BuildKeel looks for patterns in the records, such as review findings that keep coming back, and proposes a practice or a note on the code. See [The Learning loop](learning-loop.md).
 
-**Lock gate.** The gate that stops Claude from editing approved versions, archived changes and records directly. Only BuildKeel's own operations write them, and changes made outside Claude are detected and reported. See [Records and the audit trail](records.md).
+**Lock check.** The check, in both modes, that stops Claude from editing approved versions, archived changes and records directly. Only BuildKeel's own operations write them, and changes made outside Claude are detected and reported. See [Records and the audit trail](records.md).
 
 **Note on the code.** A short note tied to files, such as `CN-001`, saved only when you agree. The next unit that changes those files gets it. See [Notes on the code](heads-up-notes.md).
 

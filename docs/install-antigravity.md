@@ -80,6 +80,7 @@ BuildKeel's commands are all named `/bk-<command>`, such as `/bk-init` and `/bk-
 - **A rule** that is always on. It tells the agent how to work in a project set up with BuildKeel: change the spec tree only through BuildKeel, add a `BuildKeel-Unit` line to every commit, and put test case IDs in test names.
 - **A local server**, started by Antigravity and stopped with it. The agent reads and changes your spec tree through it. Nothing about you or your work is sent anywhere; once a day it asks the npm registry for BuildKeel's latest version number.
 - **Hooks** that run before each step of the agent and when it edits a file. They read small files in `.buildkeel/` in your project and never use the network. Antigravity has every hook that checks an edit approve or refuse it. So BuildKeel refuses edits to approved records, approves other edits inside the folders open in Antigravity and the agent's own working files, and leaves edits anywhere else for Antigravity to ask you about.
+- **Agents** that BuildKeel starts, such as its reviewers. On Antigravity each is held to its job by its instructions only: every agent can call all of BuildKeel's tools, and break-it is not kept inside its worktree.
 
 ## If something goes wrong
 
