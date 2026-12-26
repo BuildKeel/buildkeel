@@ -1,0 +1,4 @@
+Approved all 6 in one review: BI-01, EP-01, EP-01-DD, US-001, US-001-TP and TK-001.
+Ready to start now:
+- DEF-001 defect "Reset link expires early"
+- TK-001 task "Reset endpoint"

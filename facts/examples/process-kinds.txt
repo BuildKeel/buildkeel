@@ -1,0 +1,12 @@
+process:
+  chain:
+    - type: idea
+    - type: epic
+    - type: story
+      kinds:
+        - type: feature
+          prefix: FEAT
+          requires: [test-plan, design]
+        - type: enhancement
+          prefix: EN
+    - type: task

@@ -1,0 +1,10 @@
+capability: AUTH
+version: 1
+change: CH-001
+hash: sha256:7ca92f69fbdfd5be6c4d8c827473e2d8bff6e3b91815fe96e845defca6370d57
+archivedBy: Dana Lee <dana@example.com>
+archivedAt: 2026-10-10T08:00:00Z
+template:
+  type: capability
+  version: 1
+  source: built-in

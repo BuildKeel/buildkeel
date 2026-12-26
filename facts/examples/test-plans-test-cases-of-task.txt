@@ -1,0 +1,10 @@
+5 test cases apply to TK-001 "Reset endpoint": its own and its story's.
+
+From TK-001-TP (draft):
+- TK-001-TC1 Endpoint exists (covers TK-001)
+- TK-001-TC2 Endpoint sends the email (covers US-001-AC1)
+
+From US-001-TP (approved v1):
+- US-001-TC1 Reset link arrives (covers US-001-AC1)
+- US-001-TC2 Expired or used link is refused (covers US-001-AC2, US-001-AC3)
+- US-001-TC3 Second use from another browser is refused (covers US-001-AC3)

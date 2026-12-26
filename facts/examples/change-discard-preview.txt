@@ -1,0 +1,6 @@
+Discarding CH-002 "Reset links expire" will:
+- remove its 4 files: changes/CH-002-reset-links-expire/design.md, changes/CH-002-reset-links-expire/proposal.md, changes/CH-002-reset-links-expire/specs/AUTH.md, changes/CH-002-reset-links-expire/tasks.md
+- write its discard record, changes/CH-002-reset-links-expire/discarded.yaml: its ID, title, who discarded it, when, and the reason
+- commit both as "discard: CH-002" in the spec repo
+
+No capability spec changes. The IDs it gave (AUTH-R3, AUTH-R3-S1) are never used again. Commits stamped with CH-002 stay with it, shown as belonging to a discarded change.

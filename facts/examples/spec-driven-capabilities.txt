@@ -1,0 +1,3 @@
+Capability specs (2), each at its version in force:
+- AUTH "Authentication" v1: 2 requirements, 3 scenarios
+- NOTIF "Notifications" v1: 1 requirement, 1 scenario

@@ -1,0 +1,2 @@
+Ticked 1.1 in CH-002 "Reset links expire": 1 of 3 tasks done. BuildKeel leaves the tick uncommitted, as it does the change's files while it is open: finishing the change commits them with its archive.
+- 1.1: Built: as planned, checked against 2be0bb9

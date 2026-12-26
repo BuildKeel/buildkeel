@@ -1,0 +1,12 @@
+chain:
+  - type: idea
+  - type: epic
+  - type: capability
+    prefix: CAP
+    width: 2
+    dir: capabilities
+  - type: story
+  - type: task
+gates:
+  start: block
+  done: block

@@ -1,0 +1,679 @@
+{
+  "release": "0.9.0",
+  "format": 5,
+  "hosts": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "agent": "Claude"
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "agent": "the agent"
+    },
+    {
+      "id": "pi",
+      "name": "Pi",
+      "agent": "the agent"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "agent": "the agent"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "agent": "the agent"
+    }
+  ],
+  "commands": [
+    {
+      "name": "approve",
+      "description": "Approve a draft or a new version after checking it, or a set of drafts, such as a captured plan, in one review.",
+      "arguments": "[artifact IDs], e.g. US-draft-k3x9, US-001-TP, or several IDs for one review",
+      "userOnly": true,
+      "forms": {
+        "claude-code": "/bk:approve",
+        "antigravity": "/bk-approve",
+        "pi": "/bk-approve",
+        "codex": "$bk:approve",
+        "cursor": "/bk-approve"
+      }
+    },
+    {
+      "name": "build",
+      "description": "Start a unit and build it: a task, story, defect or change by its ID, the ready units under a parent, or a small change described in words.",
+      "arguments": "[an ID, a parent's ID, or what to change in words], e.g. TK-001, US-001, or \"fix the footer link\"",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:build",
+        "antigravity": "/bk-build",
+        "pi": "/bk-build",
+        "codex": "$bk:build",
+        "cursor": "/bk-build"
+      }
+    },
+    {
+      "name": "capture",
+      "description": "Turn what you discussed into a plan: a plain summary, then the artifacts your process needs, agreed one by one or all at once, as you choose.",
+      "arguments": "[which part of the conversation to capture; all of it when left out]",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:capture",
+        "antigravity": "/bk-capture",
+        "pi": "/bk-capture",
+        "codex": "$bk:capture",
+        "cursor": "/bk-capture"
+      }
+    },
+    {
+      "name": "done",
+      "description": "Finish the active unit, or a story or epic once everything under it is done: check its tests pass, then write its completion record.",
+      "arguments": "[ID], e.g. TK-001, or US-001 for a story built through tasks; the active unit when left out",
+      "userOnly": true,
+      "forms": {
+        "claude-code": "/bk:done",
+        "antigravity": "/bk-done",
+        "pi": "/bk-done",
+        "codex": "$bk:done",
+        "cursor": "/bk-done"
+      }
+    },
+    {
+      "name": "impact",
+      "description": "Review what a change to an approved artifact affects: preview a new version before approving it, or decide on each suspect with the user.",
+      "arguments": "[ID], e.g. US-001 to preview its new version in draft, or US-001-TC2 to review one suspect; every suspect when left out",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:impact",
+        "antigravity": "/bk-impact",
+        "pi": "/bk-impact",
+        "codex": "$bk:impact",
+        "cursor": "/bk-impact"
+      }
+    },
+    {
+      "name": "init",
+      "description": "Set up BuildKeel in this repository, with a new spec tree or an existing one.",
+      "arguments": "[path of an existing spec tree]",
+      "userOnly": true,
+      "forms": {
+        "claude-code": "/bk:init",
+        "antigravity": "/bk-init",
+        "pi": "/bk-init",
+        "codex": "$bk:init",
+        "cursor": "/bk-init"
+      }
+    },
+    {
+      "name": "migrate",
+      "description": "Move a Spec-driven tree to Full SDLC, area by area, move a spec tree kept in this repository to a repository of its own, or upgrade a spec tree in an older format, without touching approved versions.",
+      "arguments": "",
+      "userOnly": true,
+      "forms": {
+        "claude-code": "/bk:migrate",
+        "antigravity": "/bk-migrate",
+        "pi": "/bk-migrate",
+        "codex": "$bk:migrate",
+        "cursor": "/bk-migrate"
+      }
+    },
+    {
+      "name": "models",
+      "description": "Choose the model and effort for each of BuildKeel's agents on this host, from the models you can use: your own choice, kept on this machine. Roles your team set stay as the team set them.",
+      "arguments": "",
+      "userOnly": true,
+      "forms": {
+        "claude-code": "/bk:models",
+        "antigravity": "/bk-models",
+        "pi": "/bk-models",
+        "codex": "$bk:models",
+        "cursor": "/bk-models"
+      }
+    },
+    {
+      "name": "new",
+      "description": "Draft an artifact, break a parent down into drafts of its children, or record a defect.",
+      "arguments": "<type> [parent ID] [what to draft], e.g. story EP-01, stories from EP-01, or defect TK-001",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:new",
+        "antigravity": "/bk-new",
+        "pi": "/bk-new",
+        "codex": "$bk:new",
+        "cursor": "/bk-new"
+      }
+    },
+    {
+      "name": "onboard",
+      "description": "Document code that existed before BuildKeel, area by area: map the code, then draft each area for people to review and approve.",
+      "arguments": "[an area to onboard, or nothing to choose]",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:onboard",
+        "antigravity": "/bk-onboard",
+        "pi": "/bk-onboard",
+        "codex": "$bk:onboard",
+        "cursor": "/bk-onboard"
+      }
+    },
+    {
+      "name": "pause",
+      "description": "Pause where you are, to come back in a new session or on another machine: the work on a unit or change, or an exploration with no unit, kept as a thread.",
+      "arguments": "[nothing, or an ID], e.g. TK-013; the active unit when left out",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:pause",
+        "antigravity": "/bk-pause",
+        "pi": "/bk-pause",
+        "codex": "$bk:pause",
+        "cursor": "/bk-pause"
+      }
+    },
+    {
+      "name": "resume",
+      "description": "Resume paused work: a unit, a change or a thread, by its ID, or pick from what is paused, the most recent first.",
+      "arguments": "[nothing, or an ID], e.g. TK-013 or TH-004",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:resume",
+        "antigravity": "/bk-resume",
+        "pi": "/bk-resume",
+        "codex": "$bk:resume",
+        "cursor": "/bk-resume"
+      }
+    },
+    {
+      "name": "review",
+      "description": "Review the work on a unit or change with fresh reviewers: spec compliance by ID, code quality, and tests that try to break it. The active unit by default.",
+      "arguments": "[an ID, or a range of commits], e.g. TK-001, CH-012 or main..HEAD; the active unit when left out",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:review",
+        "antigravity": "/bk-review",
+        "pi": "/bk-review",
+        "codex": "$bk:review",
+        "cursor": "/bk-review"
+      }
+    },
+    {
+      "name": "settings",
+      "description": "Show how this repository is set up: the mode, where the spec tree lives, the process and its gates, or the numbering, the checks, agents and thread offer, and each template with where it comes from. Changes nothing.",
+      "arguments": "",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:settings",
+        "antigravity": "/bk-settings",
+        "pi": "/bk-settings",
+        "codex": "$bk:settings",
+        "cursor": "/bk-settings"
+      }
+    },
+    {
+      "name": "stats",
+      "description": "Show your own BuildKeel usage over a period: units finished, time to done, what the gates caught, suspects decided. Kept on this machine only.",
+      "arguments": "[days], e.g. 30; or off, on, delete or export to change the record",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:stats",
+        "antigravity": "/bk-stats",
+        "pi": "/bk-stats",
+        "codex": "$bk:stats",
+        "cursor": "/bk-stats"
+      }
+    },
+    {
+      "name": "status",
+      "description": "Show the overview: the tree with each artifact's state, work in progress, claims, coverage gaps, unpushed approvals, commits with no unit, and what can be started next.",
+      "arguments": "",
+      "userOnly": false,
+      "forms": {
+        "claude-code": "/bk:status",
+        "antigravity": "/bk-status",
+        "pi": "/bk-status",
+        "codex": "$bk:status",
+        "cursor": "/bk-status"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "name": "planning.exploring",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "planning.design-options",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "off, ask, auto; and `designers`, 1 or more",
+      "default": "ask, 2 designers"
+    },
+    {
+      "name": "planning.readiness",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "off, ask, auto; and `readers`, 1 to 3",
+      "default": "ask, 1 reader"
+    },
+    {
+      "name": "planning.edge-cases",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "off, ask, auto",
+      "default": "auto"
+    },
+    {
+      "name": "planning.build-ready-tasks",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "planning.plan-check",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "planning.spikes",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "runs.build",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "fresh-agents, here",
+      "default": "fresh-agents"
+    },
+    {
+      "name": "runs.parallel",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "full-sdlc",
+      "values": "1 (off) or more",
+      "default": "1"
+    },
+    {
+      "name": "checks.tdd",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "spec-driven",
+      "values": "reported, off",
+      "default": "reported"
+    },
+    {
+      "name": "checks.coverage",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "checks.mutation",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "off, or `{ command: \"...\" }`",
+      "default": "off"
+    },
+    {
+      "name": "reviews.spec-compliance",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "reviews.code-quality",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "reviews.break-it",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "reviews.each-task",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "agents.tiers",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "a model and an effort per host",
+      "default": "standard, principal"
+    },
+    {
+      "name": "agents.roles",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "a tier, or inherit",
+      "default": "principal for the two final reviewers, standard for the rest"
+    },
+    {
+      "name": "agents.handoff",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "`tier`: a tier, or none; `after`: failed fix rounds, 1 or more",
+      "default": "principal, after 2"
+    },
+    {
+      "name": "continuity.threads",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "off, ask, auto",
+      "default": "ask"
+    },
+    {
+      "name": "continuity.heads-up",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "continuity.learning-loop",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    },
+    {
+      "name": "tests.paths",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "a list",
+      "default": "none"
+    },
+    {
+      "name": "gates.approve",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "full-sdlc",
+      "values": "block, warn, off",
+      "default": "block"
+    },
+    {
+      "name": "gates.start",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "full-sdlc",
+      "values": "block, warn, off",
+      "default": "block"
+    },
+    {
+      "name": "gates.done",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "full-sdlc",
+      "values": "block, warn, off",
+      "default": "block"
+    },
+    {
+      "name": "gates.lock",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "both",
+      "values": "block, warn, off",
+      "default": "block"
+    },
+    {
+      "name": "gates.tdd",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "full-sdlc",
+      "values": "block, warn, off",
+      "default": "warn"
+    },
+    {
+      "name": "gates.review-findings",
+      "file": "buildkeel.yaml",
+      "scope": "team",
+      "under": "process",
+      "applies": "full-sdlc",
+      "values": "block, warn, off",
+      "default": "warn"
+    },
+    {
+      "name": "code-edits",
+      "file": "~/.buildkeel/settings.yaml",
+      "under": "",
+      "scope": "person",
+      "applies": "both",
+      "values": "hold, warn",
+      "default": "warn in Spec-driven, hold in Full SDLC"
+    },
+    {
+      "name": "update-check",
+      "file": "~/.buildkeel/settings.yaml",
+      "under": "",
+      "scope": "person",
+      "applies": "both",
+      "values": "on, off",
+      "default": "on"
+    }
+  ],
+  "files": {
+    "pointer": ".buildkeel.yaml",
+    "planConfig": "buildkeel.yaml",
+    "localFolder": ".buildkeel",
+    "personalSettings": "~/.buildkeel/settings.yaml",
+    "planRecordFolders": [
+      "glossary",
+      "practices",
+      "adrs",
+      "threads",
+      "code-notes",
+      "patterns"
+    ],
+    "artifactRecordFolders": [
+      "versions",
+      "approvals",
+      "completions",
+      "repins",
+      "pull-requests"
+    ],
+    "unitRecordFolders": [
+      "notes",
+      "pauses",
+      "test-runs",
+      "reviews",
+      "answers",
+      "switches",
+      "handoffs",
+      "executions",
+      "as-built"
+    ],
+    "earlierRecordFolders": [
+      "runs"
+    ],
+    "specDriven": {
+      "capabilities": "capabilities",
+      "changes": "changes",
+      "changeFiles": [
+        "proposal.md",
+        "spec-change.md",
+        "design.md",
+        "tasks.md"
+      ],
+      "changeSpecs": "specs",
+      "archiveRecord": "archive.yaml",
+      "discardRecord": "discarded.yaml"
+    }
+  },
+  "agents": [
+    {
+      "name": "implementer",
+      "role": "implementer",
+      "called": "the implementer",
+      "access": "edit",
+      "tools": [
+        "query",
+        "get_context",
+        "get_template",
+        "test_results",
+        "validate"
+      ]
+    },
+    {
+      "name": "spec-reviewer",
+      "role": "spec-reviewer",
+      "called": "the spec reviewer, after each task",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context"
+      ]
+    },
+    {
+      "name": "quality-reviewer",
+      "role": "quality-reviewer",
+      "called": "the quality reviewer, after each task",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context"
+      ]
+    },
+    {
+      "name": "final-spec-reviewer",
+      "role": "final-spec-reviewer",
+      "called": "the final spec reviewer, at finish",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context"
+      ]
+    },
+    {
+      "name": "final-quality-reviewer",
+      "role": "final-quality-reviewer",
+      "called": "the final quality reviewer, at finish",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context"
+      ]
+    },
+    {
+      "name": "break-it",
+      "role": "break-it",
+      "called": "break-it",
+      "access": "worktree",
+      "tools": [
+        "query",
+        "get_context",
+        "test_results"
+      ]
+    },
+    {
+      "name": "readiness-reader",
+      "role": "readiness-readers",
+      "called": "the readiness readers",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context",
+        "get_template"
+      ]
+    },
+    {
+      "name": "edge-cases",
+      "role": "edge-cases",
+      "called": "edge-case suggestions",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context",
+        "get_template"
+      ]
+    },
+    {
+      "name": "designer",
+      "role": "designers",
+      "called": "the designers",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context",
+        "get_template"
+      ]
+    },
+    {
+      "name": "note-checker",
+      "role": "note-checker",
+      "called": "the note checker",
+      "access": "read",
+      "tools": [
+        "query",
+        "get_context"
+      ]
+    }
+  ]
+}

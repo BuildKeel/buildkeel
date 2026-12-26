@@ -1,0 +1,4 @@
+process:
+  checks:
+    tdd: off       # reported | off
+    coverage: off  # on | off

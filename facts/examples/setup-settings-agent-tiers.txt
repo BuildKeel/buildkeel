@@ -1,0 +1,6 @@
+process:
+  agents:
+    tiers:
+      careful: { claude-code: { model: opus, effort: max }, antigravity: { model: pro } }
+    roles: { final-spec-reviewer: principal, final-quality-reviewer: principal, spec-reviewer: careful }
+    handoff: { tier: careful, after: 2 }

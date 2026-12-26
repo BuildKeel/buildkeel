@@ -1,0 +1,5 @@
+Created ad-hoc unit AH-002 "Fix the footer link" at adhoc/AH-002/adhoc.md.
+- Committed alone as "new: AH-002" (5e2b7c1) in the spec repo.
+- Not pushed: push the spec repo to share it.
+
+Build it with /bk:build AH-002.

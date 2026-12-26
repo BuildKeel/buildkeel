@@ -1,0 +1,3 @@
+Nothing describes src/billing/invoice.ts in payments-api yet: no artifact's scope covers it, and no unit's commits changed it.
+
+No story describes these files, so a reported defect in them has no parent yet: draft version 0 of the story the defect touches first, stating the intended behavior, and use it as the defect's parent.

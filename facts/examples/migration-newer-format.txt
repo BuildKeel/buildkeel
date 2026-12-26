@@ -1,0 +1,2 @@
+This spec tree uses format 5, which is newer than this version of BuildKeel supports (format 4). You can read it, but not change it.
+To fix: Update the BuildKeel plugin, then start a new session.

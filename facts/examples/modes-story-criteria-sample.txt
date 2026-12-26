@@ -1,0 +1,4 @@
+## Acceptance criteria
+
+- **US-012-AC1** A new account is emailed a verification link.
+- **US-012-AC2** A link opened more than 24 hours after it was sent is refused, with an offer of a new one.

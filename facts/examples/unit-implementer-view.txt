@@ -1,0 +1,5 @@
+# Active unit: TK-001 v1 "Reset endpoint"
+BI-01 v1 › EP-01 v1 › US-001 v1 › TK-001 v1
+Commits: end every message with "BuildKeel-Unit: TK-001".
+Tests: put the test case ID in the test's name, such as [TK-001-TC1]. Record each run's JUnit XML report with test_results.
+Your part: build this task test first, commit with the line above, and end with your status: finished, finished with concerns, has a question, or blocked. Do not finish the unit, tick a task, approve anything or change the spec tree.

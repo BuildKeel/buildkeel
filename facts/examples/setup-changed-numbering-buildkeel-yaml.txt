@@ -1,0 +1,8 @@
+format: 5
+mode: spec-driven
+repos:
+  - name: payments
+process:
+  change:
+    prefix: RFC
+    width: 4

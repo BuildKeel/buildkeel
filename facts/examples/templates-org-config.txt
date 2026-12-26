@@ -1,0 +1,6 @@
+format: 4
+mode: full-sdlc
+templates:
+  org:
+    source: git@github.com:acme/buildkeel-templates.git
+    version: v1.0.0

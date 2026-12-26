@@ -1,0 +1,1 @@
+This is larger work (it has a design document). Want the BuildKeel readiness-reader agent to read the plan as the builder would and list their questions?

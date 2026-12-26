@@ -1,0 +1,1 @@
+Every task of CH-002 "Reset links expire" is done: tell the user they can run /bk:done to finish it.

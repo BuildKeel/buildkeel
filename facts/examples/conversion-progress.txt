@@ -1,0 +1,14 @@
+Converting to Full SDLC, started by Jane Doe <jane@example.com> on 2026-10-14: 0 of 2 areas converted. The tree stays Spec-driven until every area is; /bk:migrate carries the conversion on.
+
+| Area | Capability specs | Where it stands |
+|---|---|---|
+| Signing in | AUTH | 3 of 4 scenarios placed or left out |
+| Notifications | NOTIF | not started |
+
+Open defects, carried over with their IDs:
+- DEF-001 "Reset email lands in spam" (in no area): no parent yet; it could go under US-E001
+An open defect with no parent keeps its area from being converted. Ask the user which approved artifact it affects, then record it with manage action=convert, convert=place and defects, such as { DEF-006: US-E001 }.
+
+Not placed yet, in areas already begun: AUTH-R1-S2 "Wrong password". Place each on the criterion or test case it became, or leave it out if the user says so; nothing is dropped without their choice.
+
+Next: Signing in.

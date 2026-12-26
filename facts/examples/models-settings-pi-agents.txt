@@ -1,0 +1,4 @@
+agents:
+  pi:
+    spec-reviewer: { model: anthropic/claude-haiku-5-5, effort: low }
+    quality-reviewer: { model: anthropic/claude-haiku-5-5, effort: low }

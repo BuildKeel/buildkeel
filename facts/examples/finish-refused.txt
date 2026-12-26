@@ -1,0 +1,3 @@
+Finish of TK-001 refused by the done gate: 1 check failed.
+1. US-001-TC1 "Link arrives" fails: test/reset.test.ts > emails a reset link [US-001-TC1].
+   To fix: Fix the code or the test, then run the tests with a JUnit XML report and record it with the BuildKeel test_results tool.

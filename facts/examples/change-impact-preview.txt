@@ -1,0 +1,16 @@
+Approving the draft of US-001 as v2 would make 2 items suspect. Nothing is marked until the draft is approved.
+
+US-001 "Request a reset link", from v1 to the draft:
+- US-001-AC2 changed
+  was: - **US-001-AC2** The link expires after 30 minutes.
+  now: - **US-001-AC2** The link expires after 15 minutes.
+- US-001-AC3 added
+  now: - **US-001-AC3** A used link cannot be used again.
+Would become suspect (2):
+1. Task TK-001 "Reset endpoint": any change to US-001 affects it.
+   Finished (tasks/TK-001/completions/20261001T120000Z-sam.yaml): 1 commit in payments-api: a1b2c3d Add the reset endpoint.
+   Files: src/reset/endpoint.ts, test/reset.test.ts.
+2. Test case US-001-TC2 "Link expires" in US-001-TP v1: covers US-001-AC2.
+
+It would open 1 coverage gap:
+- US-001-AC3 is new. No test case can cover it until a version of US-001-TP written against US-001 v2 does, and no work under US-001 can start until then.

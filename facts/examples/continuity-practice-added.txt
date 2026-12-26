@@ -1,0 +1,2 @@
+Saved a new practice, P-16, at practices/P-16/v1-m2xa.md, committed in the spec repo as 81c4d2e. The reviewers, the readiness readers, edge-case suggestions and the designers read it from now on.
+- P-16 Test timezone boundaries (the team's own): Every date calculation has a test at a timezone boundary.

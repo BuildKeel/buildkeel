@@ -1,0 +1,6 @@
+Worth fixing (nothing is blocked):
+- Task 1.2: it uses expiresAt from 1.1, which does not deliver it.
+  To fix: Add expiresAt to what 1.1 delivers, or name where it really comes from.
+- Task 2.1: "Verify: as needed" is vague: say exactly what is done, or how.
+- The scenario AUTH-R2-S1 "Registered address" is named in no task's Verify.
+  To fix: Name it in the Verify of the task that delivers it, or add a task for it.

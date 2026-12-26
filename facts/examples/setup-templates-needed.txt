@@ -1,0 +1,3 @@
+Templates the process needs beyond the built-in ones:
+- feature, for the feature kind at the user story stage: not given yet
+- enhancement, for the enhancement kind at the user story stage: not given yet

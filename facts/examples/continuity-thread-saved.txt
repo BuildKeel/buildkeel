@@ -1,0 +1,3 @@
+Saved thread TH-001 "Reset by text message", in threads/TH-001/20261102T163000Z-p7td.md, committed in the spec repo as 5e81a0b. Tell the user its ID. Threads are in the spec tree, so the team can see them once it is pushed.
+
+Resume it with /bk:resume TH-001; capturing it into work with /bk:capture closes it.

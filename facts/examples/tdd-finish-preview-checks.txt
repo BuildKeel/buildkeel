@@ -1,0 +1,9 @@
+TDD and the checks on tests:
+- TK-001-TC1: red at 06872dc, green at 72712eb
+- US-001-TC1: no red run needed (characterization): describes how the mailer answers today
+Revert check (9c4e2a1): 1 of 1 test cases fail without the unit's code.
+Test-file diff, since each test was added:
+- TK-001-TC1, test/reset.test.ts:3: check made weaker: `expect(body.error).toEqual("Email is required");` became `expect(body.error).toBeDefined();`
+Coverage (coverage/lcov.info): changed lines no test ran. For each, tie it to a test case by writing or extending a test, or raise it as behavior no spec describes:
+- src/reset.ts: lines 4
+Mutation testing: not run yet. Run `npm run mutate` with BUILDKEEL_CHANGED_FILES set to the changed files (src/reset.ts), then record its JSON report with test_results and purpose mutation.

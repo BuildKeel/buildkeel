@@ -1,0 +1,22 @@
+---
+id: CH-012
+title: Password reset by text message
+capabilities: [AUTH]
+---
+
+## Why
+
+Users who cannot get to their email cannot reset their password.
+
+## What changes
+
+- Users with a verified phone can ask for a six-digit reset code by text message.
+- A code expires 10 minutes after it is sent and works once.
+
+## Capabilities
+
+- **AUTH** (modified): password reset by text message.
+
+## Impact
+
+The reset endpoint, and a text message provider.

@@ -1,0 +1,7 @@
+rules:
+  proposal:
+    sections: [Non-goals]
+    notes:
+      - Name the rollout plan for any change users can see.
+  story:
+    sections: [Notes]

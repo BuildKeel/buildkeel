@@ -1,0 +1,6 @@
+Created defect DEF-002 "Reset link lasts 3 minutes" at defects/DEF-002/defect.md, attached to TK-001@v1, where US-001-TC2 found it.
+- Committed alone as "new: DEF-002" (8d41a07) in the spec repo.
+- Not pushed: push the spec repo to share it.
+- Finishing it needs a regression test with [DEF-002] in its name, passing.
+
+Build it with /bk:build DEF-002.

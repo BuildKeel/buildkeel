@@ -1,0 +1,4 @@
+A new glossary entry, customer, would read:
+- **customer**: someone who pays for a subscription (avoid: client)
+
+Nothing has been written yet. Show it to the user, and save it with apply: true once they agree. It needs no approval.

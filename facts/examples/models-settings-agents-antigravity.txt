@@ -1,0 +1,3 @@
+Agents, as they run in Antigravity:
+- The implementer: the principal tier: the conversation's model, set by the team.
+- The spec reviewer, after each task: the standard tier: the conversation's model, the default.

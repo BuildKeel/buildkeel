@@ -1,0 +1,11 @@
+process:
+  documents:
+    - type: threat-model
+      name: threat model
+      suffix: TM
+  chain:
+    - type: idea
+    - type: epic
+    - type: story
+      requires: [test-plan, threat-model]
+    - type: task

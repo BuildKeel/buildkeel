@@ -1,0 +1,11 @@
+---
+id: DEF-002
+title: Reset link lasts 3 minutes
+source: found
+parent: TK-001@v1
+testCase: US-001-TC2
+---
+
+## Description
+
+Links expire after 3 minutes instead of 30.

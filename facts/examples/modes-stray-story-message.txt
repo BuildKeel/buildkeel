@@ -1,0 +1,2 @@
+stories/US-001 is a user story, which does not belong in this spec tree: it is Spec-driven, so work is planned as changes to capability specs.
+To fix: Plan the work as a change, then remove the directory. A spec tree follows one mode.

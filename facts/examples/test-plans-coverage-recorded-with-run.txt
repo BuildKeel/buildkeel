@@ -1,0 +1,1 @@
+Coverage from coverage/lcov.info (lcov) is recorded with this run, for the check of changed lines at finishing.

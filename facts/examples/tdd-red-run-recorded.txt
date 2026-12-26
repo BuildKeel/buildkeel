@@ -1,0 +1,11 @@
+TK-001: 0 of 3 test cases pass, 2 fail, 1 without a current passing or failing result.
+Read .buildkeel/report.xml: 2 tests, 2 tagged with a test case. Results are recorded for this working tree only (local results).
+
+TDD:
+- TK-001-TC1: red run recorded, with only test files changed since the last commit. Commit the test on its own now, before the code that makes it pass.
+- US-001-TC1: red run recorded, with only test files changed since the last commit. Commit the test on its own now, before the code that makes it pass.
+
+Test cases of TK-001 (local results):
+- TK-001-TC1 Endpoint validates its input: failed: test/reset.test.ts > rejects a missing email [TK-001-TC1]
+- US-001-TC1 Link arrives (from US-001-TP): failed: test/reset.test.ts > emails a reset link [US-001-TC1]
+- US-001-TC2 Link expires (from US-001-TP): no tagged test, left for the story

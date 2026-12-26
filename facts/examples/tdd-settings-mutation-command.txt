@@ -1,0 +1,3 @@
+process:
+  checks:
+    mutation: { command: "npm run mutate" }

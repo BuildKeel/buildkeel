@@ -1,0 +1,2 @@
+Start of DEF-draft-1f21 refused by the start gate: 1 check failed.
+1. The defect DEF-draft-1f21 "Reset email never arrives for some domains" is not approved and has no permanent number yet.

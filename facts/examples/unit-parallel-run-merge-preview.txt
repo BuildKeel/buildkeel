@@ -1,0 +1,5 @@
+Parallel run of US-001: TK-014 on bk/TK-014-health-check, TK-015 on bk/TK-015-version-endpoint, merged in this order onto bk/run-US-001, which starts from HEAD.
+- TK-014 changed src/health.ts, src/routes.ts
+- TK-015 changed src/routes.ts, src/version.ts
+Changed by more than one task: src/routes.ts (TK-014, TK-015). Their branches may conflict, and the tests after each merge matter more.
+Outside the task's Files: src/routes.ts (TK-014); src/routes.ts (TK-015).

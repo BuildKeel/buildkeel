@@ -1,0 +1,5 @@
+Defects: 4 open, 0 done.
+- DEF-001 "Reset link expires early": in TK-001, found while building
+- DEF-002 "Expired link page shows a stack trace": in TK-001, found while building
+- DEF-003 "Reset email never arrives for some domains": in US-001, reported
+- DEF-004 "Invoice totals round down": in US-E001, reported

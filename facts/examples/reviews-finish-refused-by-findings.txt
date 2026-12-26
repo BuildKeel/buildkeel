@@ -1,0 +1,3 @@
+Finish of TK-001 refused by the done gate: 2 checks failed.
+1. TK-001-Faip High src/reset.ts:3 (production readiness): The reset token is written to the log: a High finding, neither fixed, parked nor rejected.
+   To fix: Check it against the code, then fix it and answer it as fixed with its commit, park it as a defect once the user agrees, or reject it with its evidence (review, action answer).

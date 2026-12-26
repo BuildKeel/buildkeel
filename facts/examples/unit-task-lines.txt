@@ -1,0 +1,5 @@
+- [ ] 1.1 Add the issue time to reset tokens.
+  Files: change src/auth/tokens.ts; test test/auth/tokens.test.ts
+  Uses: ResetToken (from src/auth/tokens.ts)
+  Delivers: issuedAt on ResetToken
+  Verify: npx vitest run test/auth/tokens.test.ts passes for a new and an old token

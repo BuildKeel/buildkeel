@@ -1,0 +1,18 @@
+format: 5
+mode: full-sdlc
+repos:
+  - name: payments
+process:
+  chain:
+    - type: idea
+    - type: epic
+    - type: story
+      kinds:
+        - type: feature
+          prefix: FEAT
+          requires: [test-plan, design]
+        - type: enhancement
+          prefix: EN
+    - type: task
+  defect:
+    parents: [story, feature]

@@ -1,0 +1,12 @@
+Agents, as they run in Claude Code:
+- The implementer: the principal tier: the session's model at high effort (one level above the session's medium), set by the team.
+- The spec reviewer, after each task: the standard tier: the session's model at medium effort (the session's), the default.
+- The quality reviewer, after each task: the standard tier: the session's model at medium effort (the session's), the default.
+- The final spec reviewer, at finish: inherits the session's model and effort, set by the team.
+- The final quality reviewer, at finish: inherits the session's model and effort, set by the team.
+- Break-it: the standard tier: the session's model at medium effort (the session's), the default.
+- The readiness readers: the standard tier: the session's model at medium effort (the session's), the default.
+- Edge-case suggestions: the standard tier: the session's model at medium effort (the session's), the default.
+- The designers: the standard tier: the session's model at medium effort (the session's), the default.
+- The note checker: the standard tier: the session's model at medium effort (the session's), the default.
+- Principal handoff's round: the principal tier: the session's model at xhigh effort (two levels above the session's medium), set by the team.

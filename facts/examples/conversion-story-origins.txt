@@ -1,0 +1,4 @@
+Converted from the tree's capability specs (kept, read-only, as history):
+- US-E001-TC1: scenario AUTH-R1-S1 of requirement AUTH-R1, added by CH-001 (AUTH v1)
+- US-E001-TC3: scenario AUTH-R2-S1 of requirement AUTH-R2, added by CH-001 (AUTH v1)
+- US-E001-TC4: scenario AUTH-R3-S1 of requirement AUTH-R3, added by CH-002 (AUTH v2)

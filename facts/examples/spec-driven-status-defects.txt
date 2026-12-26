@@ -1,0 +1,5 @@
+Defects: 4 open, 0 done.
+- DEF-001 "Reset email lands in spam": standalone, reported
+- DEF-002 "Expired link page shows a stack trace": in CH-002, found while building
+- DEF-003 "Invoice totals round down": standalone, reported
+- DEF-004 "Reset email never arrives for some domains": affects AUTH-R2@v2, reported

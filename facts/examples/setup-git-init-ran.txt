@@ -1,0 +1,3 @@
+Ran git init in /home/ana/payments: it is a git repository now, with no commits yet. Nothing else has been written. Ask the first setup question.
+This repository has no remote: ask where the spec tree lives with **In this repository** first, labeled for trying BuildKeel out, then **A new spec repository** and **An existing spec tree**, and say in a line that /bk:migrate can move the spec tree to a repository of its own later.
+For **A new spec repository**, ask for a folder for it, as usual: gh is not installed or not signed in, so BuildKeel cannot offer to create it on GitHub.

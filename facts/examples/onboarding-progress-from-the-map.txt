@@ -1,0 +1,3 @@
+Onboarding, from the map in onboarding/map.yaml: each area is documented as capability specs, version 0, confirmed by a person.
+- Billing: BILL v0, confirmed by Jane Doe <jane@example.com> on 2026-10-14
+- Search: not started (src/search/)

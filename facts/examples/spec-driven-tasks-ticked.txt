@@ -1,0 +1,2 @@
+Ticked 1.2, 2.1 in CH-002 "Reset links expire": 3 of 3 tasks done. Saved a summary of its test runs so far, in the change's runs folder. BuildKeel leaves the tick and the summary uncommitted, as it does the change's files while it is open: finishing the change commits them with its archive.
+Every task of CH-002 "Reset links expire" is done: tell the user they can run /bk:done to finish it.

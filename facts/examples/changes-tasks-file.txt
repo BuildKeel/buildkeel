@@ -1,0 +1,15 @@
+---
+parent: CH-012
+---
+
+## 1. Sending a code by text
+
+- [ ] 1.1 Generate a six-digit code and store it with its send time.
+  Files: create src/auth/codes.ts; test test/auth/codes.test.ts
+  Interfaces: none
+  Verify: npm test, where the code store tests pass
+- [ ] 1.2 Text the code to the user's verified phone.
+  Files: change src/auth/reset.ts; test test/auth/reset.test.ts
+  Uses: createCode (from 1.1)
+  Delivers: sendResetCode(phone: string): Promise<void>
+  Verify: npm test, where [AUTH-R3-S1] passes

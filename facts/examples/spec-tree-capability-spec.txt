@@ -1,0 +1,21 @@
+---
+id: AUTH
+title: Authentication
+---
+
+## Purpose
+
+How people prove who they are, and get back in when they cannot.
+
+## Requirements
+
+### AUTH-R1 Sign in with email and password
+The system SHALL sign a user in when their email and password match.
+
+#### AUTH-R1-S1 Correct password
+- **WHEN** a user signs in with their email and the right password
+- **THEN** they are signed in and taken to their dashboard
+
+#### AUTH-R1-S2 Wrong password
+- **WHEN** a user signs in with the wrong password
+- **THEN** they are told the email or password is wrong, without saying which

@@ -1,0 +1,9 @@
+format: 5
+mode: full-sdlc
+name: Payments
+repos:
+  - name: payments-api
+    remote: git@example.com:acme/payments-api.git
+    baseline: 4f2a9c1
+settings:
+  autoPush: false

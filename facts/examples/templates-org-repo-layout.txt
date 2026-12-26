@@ -1,0 +1,6 @@
+buildkeel-templates/
+  templates/
+    story.md
+    test-plan.md
+    capability.md
+  process.yaml

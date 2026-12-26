@@ -1,0 +1,6 @@
+defect: DEF-002
+reason: duplicate
+duplicateOf: DEF-001
+note: Same root cause as the redirect loop.
+closedBy: Jane Doe <jane@example.com>
+closedAt: 2026-10-15T09:12:00Z

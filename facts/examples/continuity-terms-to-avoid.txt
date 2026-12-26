@@ -1,0 +1,2 @@
+Terms the glossary says to avoid (reported; the save went ahead):
+- US-001 line 9: "client"; the glossary says to use "customer"

@@ -1,0 +1,2 @@
+CH-012: its proposal names AUTH, but it has no spec change for AUTH.
+To fix: Add a spec change for AUTH, or remove AUTH from the proposal's capabilities.

@@ -1,0 +1,1 @@
+Replaced AUTH-R3 in the AUTH spec change of CH-002 "Reset links expire"; nothing else in it changed.

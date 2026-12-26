@@ -1,0 +1,30 @@
+# Active unit: TK-001 v1 "Reset endpoint"
+BI-01 v1 › EP-01 v1 › US-001 v1 › TK-001 v1
+Commits: end every message with "BuildKeel-Unit: TK-001".
+Tests: put the test case ID in the test's name, such as [US-001-TC1]. Record each run's JUnit XML report with test_results, and finish with /bk:done.
+
+## What to build: TK-001 v1
+repo payments-api · scope src/reset/
+Add the POST /reset endpoint.
+
+## Why: US-001 v1 "Request a reset link"
+As a customer who forgot my password, I want a reset link by email, so that I can get back into my account.
+
+| Criterion | Must hold | Tested by |
+|---|---|---|
+| US-001-AC1 | A reset link is emailed within one minute. | US-001-TC1 Link arrives |
+| US-001-AC2 | The link expires after 30 minutes. | US-001-TC2 Link expires |
+
+## How it is built: EP-01-DD v1, the design document of EP-01
+Reset links are signed, single-use tokens sent by email.
+### Design
+A signed token in an emailed link opens the reset form once.
+
+## Background
+- EP-01 v1 "Password reset": Customers reset a forgotten password by email.
+- BI-01 v1 "Self-service account recovery": Customers recover their own accounts without calling support.
+
+## Open defects
+- DEF-001 "Reset link expires early" in TK-001
+
+## Linked code: none yet

@@ -1,0 +1,2 @@
+capabilities/AUTH/versions/v2.md: AUTH-R3 has no scenario.
+To fix: Add one under it as "#### AUTH-R3-S1 <name>", with a WHEN line and a THEN line.

@@ -1,0 +1,6 @@
+Ready to approve version 0 of user story US-draft-k3x9 "Password reset": it describes the code as it was before BuildKeel, so it is held to no template; a person reads it before it is approved. Approving will:
+- give it its permanent number: the next onboarded user story number, US-E001 unless someone else approves one first; its directory becomes stories/US-E001/
+- record it against its parent EP-01@v1
+- freeze v0 and record the approval by Jane Doe <jane@example.com>, with its source frozen with it: jira-PAY-12.md
+- record what it leaves empty, for a later version to fill in: Story
+- commit only those files in the spec repo as "approve: US-E001 v0", without pushing

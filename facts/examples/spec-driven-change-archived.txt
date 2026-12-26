@@ -1,0 +1,2 @@
+Archived CH-002 "Reset links expire".
+- Wrote AUTH v2 (capabilities/AUTH/versions/v2.md), naming CH-002.

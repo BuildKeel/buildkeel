@@ -1,0 +1,5 @@
+- Changes: RFC-0001, RFC-0002 and on.
+- Capability codes: chosen for each capability spec from its name, such as AUTH for authentication.
+- Requirements: the capability's code, REQ and a number, such as AUTH-REQ1.
+- Scenarios: the requirement's ID, SC and a number, such as AUTH-REQ1-SC1.
+- Defects: DEF-001. Ad-hoc units: AH-001.

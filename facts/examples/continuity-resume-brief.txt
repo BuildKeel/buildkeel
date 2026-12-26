@@ -1,0 +1,10 @@
+## Resuming TK-001
+Paused by Ana on laptop just now.
+- Next: write the expiry check
+- Branch: bk/TK-001-reset-endpoint at 4c1d9e2
+- Tests when paused: US-001-TC1 no test, US-001-TC2 no test
+- Open review findings: none
+- Left uncommitted here, and carried on with: src/reset/endpoint.ts
+
+Working notes, oldest first:
+- 2026-11-02 Dead end: a sliding expiry kept sessions alive on other devices [US-001-AC1]

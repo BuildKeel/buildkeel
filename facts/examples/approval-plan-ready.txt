@@ -1,0 +1,11 @@
+Ready to approve 4 of 6 in one review, each with its own approval record and commit. US-draft-q7w4 would not pass, so it stays a draft, with what needs it.
+
+In order:
+1. EP-draft-k3x9 epic "Reset by text message" as v1: becomes EP-02 unless someone else approves one first
+2. EP-draft-k3x9-DD design document as v1: becomes EP-02-DD
+3. US-draft-m2p8 user story "Request a code by text" as v1: becomes US-002 unless someone else approves one first
+4. US-draft-m2p8-TP test plan as v1: becomes US-002-TP
+5. US-draft-q7w4 user story "Enter the code": would not pass.
+   - stories/US-draft-q7w4/story.md: the "Acceptance criteria" section is missing.
+     To fix: Add a "## Acceptance criteria" section.
+6. US-draft-q7w4-TP test plan: stays a draft, because US-draft-q7w4 would not pass.

@@ -1,0 +1,14 @@
+artifact: US-E001
+version: 0
+hash: sha256:4d1a7b…
+approvedBy: Jane Doe <jane@example.com>
+approvedAt: 2026-10-03T09:20:41Z
+onboarded: true
+baseline:
+  payments-api: 4f2a9c1
+sources:
+  jira-PAY-12.md: sha256:a83c02…
+empty:
+  - Story
+parent: EP-01@v1
+draftId: US-draft-k3x9

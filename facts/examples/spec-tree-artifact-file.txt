@@ -1,0 +1,14 @@
+---
+id: US-001
+title: Request a reset link
+parent: EP-01@v1
+---
+
+## Summary
+
+A customer asks for a reset link and receives it by email.
+
+## Acceptance criteria
+
+- **US-001-AC1** A reset link is emailed within one minute.
+- **US-001-AC2** The link expires after 30 minutes.

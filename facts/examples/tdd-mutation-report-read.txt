@@ -1,0 +1,2 @@
+Read reports/mutation/mutation.json: 1 mutant survived, so no test noticed these changes:
+- src/reset.ts:2 EqualityOperator: `age >= 30`

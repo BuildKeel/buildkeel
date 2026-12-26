@@ -1,0 +1,8 @@
+Nothing was saved.
+- Task 2.1 does not state Verify. Every task states Files, Uses, Delivers and Verify; Interfaces: none may stand for Uses and Delivers when it uses and delivers nothing.
+  To fix: Write each under its checkbox, indented, such as:
+- [ ] 2.1 Refuse reset links older than 30 minutes.
+  Files: change src/auth/reset.ts; test test/auth/reset.test.ts
+  Uses: issuedAt on ResetToken (from 1.1)
+  Delivers: isExpired(token: ResetToken, now: Date): boolean
+  Verify: npx vitest run test/auth/reset.test.ts, where [AUTH-R3-S1] passes

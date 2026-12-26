@@ -1,0 +1,8 @@
+startedBy: Jane Doe <jane@example.com>
+startedAt: 2026-10-14T09:00:00Z
+process: {}
+placed:
+  AUTH-R1-S1: US-E001-TC1
+  AUTH-R2-S1: US-E001-TC3
+  AUTH-R3-S1: US-E001-TC4
+dropped: {}

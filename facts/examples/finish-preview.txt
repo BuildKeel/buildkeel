@@ -1,0 +1,39 @@
+TK-001 "Reset endpoint" v1 can be finished. Finishing will:
+- write its completion record in the spec tree, built against US-001@v1, EP-01@v1, BI-01@v1, with a summary of its test runs; its record files (working notes, test-run summaries, reviews and the rest) go into it in full and leave the tree
+- commit only those files in the spec repo as "done: TK-001 v1", without pushing
+- release its claim on this machine and clear the active unit here; the code branch is left as it is
+
+The finish goes ahead with 2 warnings from the done gate:
+1. TK-001-TC1 has no red run: no recorded run shows its test failing before the code.
+   To fix: Next time, record a failing run of the test while only test files have changed, and commit the test before the code; or state an exception for TK-001-TC1 if one applies (characterization, refactor, no behavior).
+2. TK-001 has no final review.
+   To fix: Run the final review by fresh reviewers, as /bk:done does, before finishing.
+
+Commits for the unit in this repo: 2.
+Stamped with its BuildKeel-Unit line:
+- dcc6036 Add the reset endpoint
+
+1 commit on bk/TK-001-reset-endpoint has no BuildKeel-Unit line. It counts for the unit unless the user leaves it out:
+- c8a80a6 Fix lint
+
+Files: src/lint.ts, src/reset.ts, test/reset.test.ts
+Not merged into main yet; the record is written before the merge and stays valid after a squash.
+
+Test cases of TK-001 (local results):
+- TK-001-TC1 Endpoint validates its input: passed
+- US-001-TC1 Link arrives (from US-001-TP): passed
+- US-001-TC2 Link expires (from US-001-TP): no tagged test, left for the story
+
+What it built: Built: as planned, checked against <id> (/reset: text found)
+
+TDD and the checks on tests:
+- TK-001-TC1: no red run
+- US-001-TC1: red at <id>, green at <id>
+Revert check: not run yet. Run it with manage action revert-check before finishing, so the report shows whether the tests need the code.
+Test-file diff: no assertion was removed or weakened since each test was added.
+Coverage: no run recorded a coverage report, so the changed lines were not checked for coverage.
+
+Reviews: TK-001 has no final review yet. Run it now, before finishing: the final review always runs.
+No findings.
+
+Left for the story: US-001-TC2 has no test yet; US-001 cannot be finished until every test case in US-001-TP passes.

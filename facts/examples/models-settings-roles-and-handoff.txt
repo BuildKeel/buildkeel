@@ -1,0 +1,4 @@
+process:
+  agents:
+    roles: { implementer: principal, spec-reviewer: standard, quality-reviewer: standard }
+    handoff: { tier: principal, after: 2 }

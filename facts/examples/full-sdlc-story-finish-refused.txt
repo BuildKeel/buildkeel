@@ -1,0 +1,5 @@
+Finish of US-001 refused by the done gate: 3 checks failed.
+1. The defect DEF-001 "Reset link expires early", under US-001, is not finished.
+   To fix: Start it with /bk:build DEF-001 and finish it with /bk:done.
+2. The defect DEF-002 "Expired link page shows a stack trace", under US-001, is not finished.
+   To fix: Start it with /bk:build DEF-002 and finish it with /bk:done.

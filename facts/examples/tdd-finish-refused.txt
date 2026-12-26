@@ -1,0 +1,3 @@
+Finish of TK-001 refused by the done gate: 1 check failed.
+1. TK-001-TC1 has no red run: no recorded run shows its test failing before the code.
+   To fix: Next time, record a failing run of the test while only test files have changed, and commit the test before the code; or state an exception for TK-001-TC1 if one applies (characterization, refactor, no behavior).

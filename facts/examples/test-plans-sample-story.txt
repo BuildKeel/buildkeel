@@ -1,0 +1,19 @@
+---
+id: US-001
+title: Request a reset link
+parent: EP-01@v1
+---
+
+## Summary
+
+A customer asks for a reset link and receives it by email.
+
+## Story
+
+As a customer who forgot my password, I want a reset link by email, so that I can get back into my account.
+
+## Acceptance criteria
+
+- **US-001-AC1** A reset link is emailed within one minute.
+- **US-001-AC2** The link expires after 30 minutes.
+- **US-001-AC3** A link works only once.

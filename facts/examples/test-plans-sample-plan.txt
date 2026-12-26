@@ -1,0 +1,27 @@
+---
+parent: US-001@v1
+---
+
+## Approach
+
+Integration tests against the reset endpoint, with a fake mail server.
+
+## Test cases
+
+### US-001-TC1 Reset link arrives
+covers: [US-001-AC1]
+
+1. Request a reset for a known address.
+2. The email arrives within one minute.
+
+### US-001-TC2 Expired or used link is refused
+covers: [US-001-AC2, US-001-AC3]
+
+1. Open a reset link 31 minutes after it was sent: it is refused.
+2. Use a fresh link, then open it again: it is refused.
+
+### US-001-TC3 Second use from another browser is refused
+covers: [US-001-AC3]
+
+1. Open a fresh link in one browser and set a new password.
+2. Open the same link in another browser: it is refused.

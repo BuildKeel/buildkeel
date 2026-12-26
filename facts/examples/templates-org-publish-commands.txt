@@ -1,0 +1,4 @@
+git add templates process.yaml
+git commit -m "BuildKeel templates v1.0.0"
+git tag v1.0.0
+git push origin main v1.0.0

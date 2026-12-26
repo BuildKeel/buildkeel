@@ -1,0 +1,4 @@
+process:
+  agents:
+    tiers:
+      standard: { codex: { model: gpt-6.1-terra, effort: low } }

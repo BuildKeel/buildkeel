@@ -1,0 +1,1 @@
+TK-001 was paused by Priya Shah on priya-laptop just now (2026-11-02 17:40 UTC), so resuming it here takes over Priya Shah's work, paused on priya-laptop. Left uncommitted there: src/reset/limit.ts; those changes are not here.

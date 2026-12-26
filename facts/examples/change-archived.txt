@@ -1,0 +1,7 @@
+Archived CH-002 "Reset links expire".
+- Wrote AUTH v2 (capabilities/AUTH/versions/v2.md), naming CH-002.
+- Froze the change: changes/CH-002-reset-links-expire/archive.yaml, and its completion record changes/CH-002-reset-links-expire/completions/20261014T101500Z-jane-doe.yaml (1 commit, 2 files).
+- Recorded the tasks left unticked: 1.2, 2.1.
+- Committed as "archive: CH-002" (4c1d2e9) in the spec repo.
+- Released its claim; there is no active unit in this working tree now.
+- The branch bk/CH-002-reset-links-expire is unchanged: push it and open a pull request as usual.

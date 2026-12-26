@@ -1,0 +1,1 @@
+Created defect DEF-004 "Reset email never arrives for some domains" at defects/DEF-004/defect.md, affecting AUTH-R2@v2.

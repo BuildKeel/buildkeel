@@ -1,0 +1,11 @@
+process:
+  chain:
+    - type: idea
+    - type: epic
+    - type: story
+      kinds:
+        - type: feature
+          prefix: FEAT
+    - type: task
+  defect:
+    parents: [story, feature]

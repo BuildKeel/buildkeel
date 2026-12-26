@@ -1,0 +1,12 @@
+## Modified
+
+### ACCT-R2 Email verification
+The system SHALL email a verification link to a new account's address, and SHALL refuse a link opened more than 24 hours after it was sent.
+
+#### ACCT-R2-S1 Link opened in time
+- **WHEN** a user opens their verification link within 24 hours
+- **THEN** their address is verified
+
+#### ACCT-R2-S2 Link used after it expires
+- **WHEN** a user opens their verification link more than 24 hours after it was sent
+- **THEN** they are told the link has expired, and offered a new one

@@ -1,0 +1,11 @@
+---
+source: Jira
+key: PAY-12
+link: https://acme.atlassian.net/browse/PAY-12
+readAt: 2026-10-03T09:14:00Z
+readBy: Jane Doe <jane@example.com>
+---
+
+Summary: Reset links
+Description: Links last an hour.
+Comment (Ana): agreed.

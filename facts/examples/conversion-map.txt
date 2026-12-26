@@ -1,0 +1,7 @@
+areas:
+  - name: Signing in
+    repo: accounts-api
+    capabilities: [AUTH]
+  - name: Notifications
+    repo: accounts-api
+    capabilities: [NOTIF]

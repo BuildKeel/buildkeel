@@ -1,0 +1,6 @@
+Coverage of US-001 "Request a reset link" by its test plan US-001-TP (approved v1), checked against US-001 v1:
+- US-001-AC1 (A reset link is emailed within one minute.) covered by US-001-TC1, TK-001-TC2 (task TK-001)
+- US-001-AC2 (The link expires after 30 minutes.) covered by US-001-TC2
+- US-001-AC3 (A link works only once.) covered by US-001-TC2, US-001-TC3
+
+Every criterion is covered by US-001-TP.

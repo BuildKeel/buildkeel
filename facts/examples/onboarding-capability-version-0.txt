@@ -1,0 +1,18 @@
+---
+id: BILL
+title: Billing
+area: Billing
+---
+
+## Purpose
+
+How customers are charged each month.
+
+## Requirements
+
+### BILL-R1 Monthly invoice
+The system SHALL send each customer an invoice on the first day of the month.
+
+#### BILL-R1-S1 First of the month
+- **WHEN** the first day of a month begins
+- **THEN** every active customer is sent an invoice for the month before

@@ -1,0 +1,16 @@
+format: 5
+mode: full-sdlc
+process:
+  chain:
+    - type: idea
+    - type: epic
+    - type: capability
+      prefix: CAP
+      width: 2
+      dir: capabilities
+    - type: story
+      name: feature
+      prefix: FEAT
+    - type: task
+  gates:
+    start: warn

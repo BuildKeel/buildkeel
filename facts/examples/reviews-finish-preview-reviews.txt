@@ -1,0 +1,5 @@
+Reviews: the final review by fresh reviewers has run.
+Findings (3, 0 High or Medium still open):
+- TK-001-Faip High src/reset.ts:3 (production readiness): The reset token is written to the log [fixed in b10cae8]
+- TK-001-Fafq Medium (US-001-AC2): Nothing expires the link after 30 minutes [parked as DEF-001]
+- TK-001-Feqq Low src/reset.ts:1 (code quality): reset is a vague name for a request handler [open, Low]

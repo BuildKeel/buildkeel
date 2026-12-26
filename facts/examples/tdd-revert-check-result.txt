@@ -1,0 +1,5 @@
+Revert check of TK-001, from .buildkeel/worktrees/revert-TK-001/report.xml (at 9c4e2a1), without the unit's code:
+- TK-001-TC1: fails without the code, so its test needs the code.
+- US-001-TC1: passes without the code: its test does not check what the unit built.
+- US-001-TC2: not run in the revert check.
+Removed the worktree .buildkeel/worktrees/revert-TK-001.

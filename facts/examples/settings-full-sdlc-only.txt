@@ -1,0 +1,7 @@
+process:
+  gates:
+    tdd: warn
+    review-findings: warn
+  runs:
+    build: fresh-agents
+    parallel: 1

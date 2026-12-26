@@ -1,0 +1,3 @@
+specs: ../payments-specs
+remote: git@example.com:acme/payments-specs.git
+repo: payments-api

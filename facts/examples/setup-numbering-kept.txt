@@ -1,0 +1,5 @@
+- Changes: CH-001, CH-002 and on.
+- Capability codes: chosen for each capability spec from its name, such as AUTH for authentication.
+- Requirements: the capability's code, R and a number, such as AUTH-R1.
+- Scenarios: the requirement's ID, S and a number, such as AUTH-R1-S1.
+- Defects: DEF-001. Ad-hoc units: AH-001.

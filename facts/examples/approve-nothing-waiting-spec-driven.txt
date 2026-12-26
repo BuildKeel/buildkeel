@@ -1,0 +1,4 @@
+Nothing is waiting for agreement, and nothing was written: this spec tree is Spec-driven, so it has no approvals. While a document is under review in the conversation, /bk:approve or a reply such as "approved" agrees it.
+Open changes, editable until each is finished with /bk:done:
+- CH-002 "Reset links expire": 1 of 3 tasks done
+Approvals, with drafts approved stage by stage and gates, come with Full SDLC: move the tree with /bk:migrate. The move is one way.

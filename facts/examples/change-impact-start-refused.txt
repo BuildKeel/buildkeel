@@ -1,0 +1,3 @@
+Start of TK-001 refused by the start gate: 1 check failed.
+1. The user story US-001 "Request a reset link", above TK-001, is suspect: built against EP-01 v1, and v2 changes Scope.
+   To fix: Review it with /bk:impact US-001, and record whether it is still valid or needs change.

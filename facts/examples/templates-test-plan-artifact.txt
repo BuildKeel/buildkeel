@@ -1,0 +1,17 @@
+---
+parent: US-001@v1
+---
+
+## Test cases
+
+### US-001-TC1 Reset link arrives
+covers: [US-001-AC1]
+
+1. Request a reset for a known address.
+2. The email arrives within one minute.
+
+### US-001-TC2 Expired link is refused
+covers: [US-001-AC2]
+
+1. Open a reset link 31 minutes after it was sent.
+2. The page says the link has expired.

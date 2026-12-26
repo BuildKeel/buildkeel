@@ -1,0 +1,28 @@
+process:
+  planning:
+    exploring: on
+    design-options: { mode: ask, designers: 2 }
+    readiness: { mode: ask, readers: 1 }
+    edge-cases: auto
+    build-ready-tasks: on
+    plan-check: on
+    spikes: on
+  runs:
+    build: fresh-agents
+  checks:
+    tdd: reported
+    coverage: on
+    mutation: off
+  reviews:
+    spec-compliance: on
+    code-quality: on
+    break-it: on
+    each-task: on
+  agents:
+    handoff: { tier: principal, after: 2 }
+  continuity:
+    threads: ask
+    heads-up: on
+    learning-loop: on
+  tests:
+    paths: []

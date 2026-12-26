@@ -1,0 +1,3 @@
+Approved 4 of 6: EP-02, EP-02-DD, US-002 and US-002-TP. US-draft-q7w4 stays a draft: stories/US-draft-q7w4/story.md: the "Acceptance criteria" section is missing; US-draft-q7w4-TP waits for it.
+Ready to start now:
+- US-002 user story "Request a code by text"

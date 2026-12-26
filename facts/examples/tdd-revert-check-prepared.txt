@@ -1,0 +1,3 @@
+Prepared the revert check of TK-001 in /home/you/payments-api/.buildkeel/worktrees/revert-TK-001: the code as it was at 9c4e2a1, before TK-001's first code commit, with TK-001's test files as they are now (test/reset.test.ts).
+Run TK-001's tagged tests there, from that directory, with a JUnit XML reporter writing into it, then call test_results with that report's path and purpose revert-check. Change nothing there; the worktree is removed once the run is recorded. If the tests cannot run there, call manage with action revert-check and remove true.
+Until then, do not run the full test suite from the repository root: many test runners would find the copies of the tests in the worktree and run them against the old code.

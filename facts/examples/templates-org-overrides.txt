@@ -1,0 +1,3 @@
+Templates and process come from the organization's templates git@github.com:acme/buildkeel-templates.git@v1.0.0. Overridden locally:
+- the story template: templates/story.md overrides the organization's
+- the start gate: warn in buildkeel.yaml overrides the organization's block

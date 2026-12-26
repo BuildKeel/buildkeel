@@ -1,0 +1,1 @@
+Saved P-15, switched off, at practices/P-15/v1-p7td.md, committed in the spec repo as 0f3a9b6. The reviewers, the readiness readers, edge-case suggestions and the designers read it from now on.

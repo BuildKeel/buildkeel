@@ -1,0 +1,4 @@
+process:
+  gates:
+    start: warn
+    lock: block

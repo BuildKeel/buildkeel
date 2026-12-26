@@ -1,0 +1,9 @@
+Approving the draft of US-001 as v2 would make 2 items suspect. Nothing is marked until the draft is approved.
+
+US-001 "Request a reset link", from v1 to the draft:
+- US-001-AC2 changed
+  was: - **US-001-AC2** The link expires after 30 minutes.
+  now: - **US-001-AC2** The link expires 15 minutes after it is sent.
+Would become suspect (2):
+1. Task TK-001 "Reset endpoint": any change to US-001 affects it.
+2. Test case US-001-TC2 "Link expires" in US-001-TP v1: covers US-001-AC2.

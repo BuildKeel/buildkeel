@@ -1,0 +1,4 @@
+copy:
+  glossary: GLOSSARY.md
+  practices: docs/practices.md
+  adrs: docs/adr/

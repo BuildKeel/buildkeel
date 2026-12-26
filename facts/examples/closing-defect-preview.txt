@@ -1,0 +1,5 @@
+Closing DEF-002 "Login redirect loops" without a fix, as a duplicate of DEF-001, will:
+- write its closing record, defects/DEF-002/closed.yaml: the reason, who closed it and when, never edited after
+- commit it on its own in the spec repo
+
+A closed defect is not open, counts as done for the work above it, and is never started or reopened: a defect that returns is a new defect.

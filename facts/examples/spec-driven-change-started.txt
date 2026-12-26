@@ -1,0 +1,2 @@
+- Created its branch bk/CH-002-reset-links-expire from main.
+- Claimed on this machine: other working trees cannot start CH-002 until it is finished or released.

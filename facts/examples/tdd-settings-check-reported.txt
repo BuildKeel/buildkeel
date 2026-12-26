@@ -1,0 +1,3 @@
+process:
+  checks:
+    tdd: reported  # reported | off

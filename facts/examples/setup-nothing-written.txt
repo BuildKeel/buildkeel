@@ -1,0 +1,3 @@
+Nothing was written: setup is not settled yet.
+- The process needs a template for the feature kind at the user story stage, and none was given.
+  To fix: Settle it with the user: Claude drafts it from the closest built-in template, or the user provides a file; then pass it in templates as feature.

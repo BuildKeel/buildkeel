@@ -1,0 +1,2 @@
+A reported defect in these files would have as its parent, most likely first:
+- US-001 story "Request a reset link": 1 file (src/reset.ts), through TK-001 "Reset endpoint"

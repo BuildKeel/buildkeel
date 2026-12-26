@@ -1,0 +1,3 @@
+Created draft ADR-draft-k3q8 at adrs/ADR-draft-k3q8/adr.md. It has everything it needs for approval.
+
+It is approved through the approve gate, with /bk:approve ADR-draft-k3q8, and numbered then. Once approved, it is never edited.

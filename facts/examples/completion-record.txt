@@ -1,0 +1,60 @@
+unit: TK-001
+version: 1
+ancestors:
+  - US-001@v1
+  - EP-01@v1
+  - BI-01@v1
+documents:
+  EP-01-DD: 1
+repo: payments-api
+branch: bk/TK-001-reset-endpoint
+commits:
+  - id: c8a80a6f2d5c3e8b9a1f0e7d6c5b4a3928170f6e
+    subject: Fix lint
+    by: branch
+  - id: dcc60364b1e2a7f3c9d8e0b5a4f6c2d1e3b7a9c8
+    subject: Add the reset endpoint
+    by: trailer
+excluded: []
+merged: null
+files:
+  - src/lint.ts
+  - src/reset.ts
+  - test/reset.test.ts
+tests:
+  ranAt: c8a80a6f2d5c3e8b9a1f0e7d6c5b4a3928170f6e
+  plans:
+    - TK-001-TP@v1
+    - US-001-TP@v1
+  cases:
+    TK-001-TC1:
+      result: passed
+      tests:
+        - test/reset.test.ts > rejects a missing email [TK-001-TC1]
+    US-001-TC1:
+      result: passed
+      tests:
+        - test/reset.test.ts > emails a reset link [US-001-TC1]
+    US-001-TC2:
+      result: no test
+      note: left for the story
+testFirst:
+  cases:
+    TK-001-TC1:
+      red: null
+      green: c8a80a6
+    US-001-TC1:
+      red: 4f1d2c9
+      green: c8a80a6
+  passedWithoutCode: []
+  testChanges: []
+  untestedLines: []
+built:
+  result: as planned
+  line: "as planned, checked against c8a80a6 (/reset: text found)"
+  delivers:
+    - planned: POST /reset
+      built: POST /reset
+finishedBy: Jane Doe <jane@example.com>
+finishedAt: 2026-10-01T14:12:00Z
+host: claude-code

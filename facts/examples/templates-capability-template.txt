@@ -1,0 +1,24 @@
+---
+template: capability
+version: 1
+description: A part of an epic that its stories deliver together.
+fields:
+  title: { required: true }
+  parent: { required: true, type: link }
+sections:
+  Summary: { required: true }
+  Scope: { required: true, tracked: true }
+  Notes: {}
+---
+
+## Summary
+
+<!-- Two or three sentences: what the agent reads about this capability when it works on a story under it. -->
+
+## Scope
+
+<!-- What this part of the epic delivers. Changes here make the stories under it suspect. -->
+
+## Notes
+
+<!-- Background and links. Changes here never make other work suspect. -->

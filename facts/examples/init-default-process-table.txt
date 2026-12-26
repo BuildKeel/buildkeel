@@ -1,0 +1,11 @@
+| Stage | Kind | First ID | Requires before work under it starts |
+|---|---|---|---|
+| business idea | business idea | BI-01 | nothing |
+| epic | epic | EP-01 | design document |
+| user story | user story | US-001 | test plan |
+| task | task | TK-001 | nothing |
+Documents that can be attached at any stage: test plan and design document.
+Outside the stages, defect IDs start at DEF-001 and ad-hoc unit IDs at AH-001. A reported defect's parent is the work it affects: a user story.
+Gates: approve block, start block, done block (block stops the action, warn lets it go ahead with a warning, off skips the check).
+Lock check: block (it protects approved versions and records from direct edits).
+A task's own test plan is recorded as it is saved, not approved.

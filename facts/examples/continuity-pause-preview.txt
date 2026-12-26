@@ -1,0 +1,10 @@
+Pausing TK-001 would record, in one commit in the spec repo:
+- Held by: Ana on laptop
+- Branch: bk/TK-001-reset-endpoint at 4c1d9e2
+- Tests: US-001-TC1 no test, US-001-TC2 no test
+- Open review findings: none
+- Left uncommitted: src/reset/endpoint.ts
+- Next: write the expiry check
+
+Working notes to keep with it:
+- Dead end: a sliding expiry kept sessions alive on other devices [US-001-AC1]

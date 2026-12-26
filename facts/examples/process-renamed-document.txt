@@ -1,0 +1,4 @@
+process:
+  documents:
+    - type: design
+      name: tech spec

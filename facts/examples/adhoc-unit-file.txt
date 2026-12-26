@@ -1,0 +1,8 @@
+---
+id: AH-002
+title: Fix the footer link
+---
+
+## Description
+
+The footer links to the old help page.

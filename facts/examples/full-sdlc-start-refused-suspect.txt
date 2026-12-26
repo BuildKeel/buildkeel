@@ -1,0 +1,2 @@
+Start of TK-001 refused by the start gate: 1 check failed.
+1. The task TK-001 "Reset endpoint" is suspect: built against US-001 v1, and v2 changes US-001-AC2.

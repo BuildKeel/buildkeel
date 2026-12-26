@@ -1,0 +1,4 @@
+Refuse reset links older than 30 minutes
+
+BuildKeel-Unit: CH-002
+BuildKeel-Task: 1.2

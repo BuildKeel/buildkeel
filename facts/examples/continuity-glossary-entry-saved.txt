@@ -1,0 +1,2 @@
+Saved customer v1 in the glossary, at glossary/customer/v1-k3q8.md, committed in the spec repo as 2b7e0c4. This is the tree's first entry: the glossary is created.
+- **customer**: someone who pays for a subscription (avoid: client)

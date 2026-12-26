@@ -1,0 +1,22 @@
+---
+capability: AUTH
+base: 1
+---
+
+## Added
+
+### AUTH-R3 Reset by text message
+The system SHALL text a six-digit reset code to a user's verified phone on request.
+
+#### AUTH-R3-S1 Verified phone
+- **WHEN** a user with a verified phone asks for a reset code by text
+- **THEN** a six-digit code is texted to that phone
+
+## Modified
+
+### AUTH-R2 Request a reset link
+The system SHALL email a password reset link to a registered address on request, unless the user asked for a code by text.
+
+#### AUTH-R2-S1 Registered address
+- **WHEN** a user asks for a reset link for a registered email
+- **THEN** a reset link is emailed to that address

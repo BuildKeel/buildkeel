@@ -1,0 +1,3 @@
+process:
+  onboarded:
+    letter: H

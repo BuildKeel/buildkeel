@@ -1,0 +1,1 @@
+Approved DEF-003 v1 (was DEF-draft-1f21). It is locked now: a change opens v2, and v1 stays in force until then.

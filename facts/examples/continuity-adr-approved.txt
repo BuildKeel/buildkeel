@@ -1,0 +1,1 @@
+Approved ADR-0001 (was ADR-draft-k3q8), at adrs/ADR-0001/adr.md, committed in the spec repo as 6d2f8a1. It is never edited from now on.

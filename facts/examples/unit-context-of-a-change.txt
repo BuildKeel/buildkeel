@@ -1,0 +1,81 @@
+# Active unit: CH-002 "Reset links expire" (change)
+Progress: 1 of 3 tasks done.
+Commits: end every message with "BuildKeel-Unit: CH-002", and when the commit does exactly one task, add "BuildKeel-Task: <number>".
+Tests: put the scenario ID in each test's name, such as [AUTH-R1-S1], one ID per bracket: [AUTH-R1-S1] [AUTH-R2-S1]. Record each run's JUnit XML report with test_results.
+Tasks: work through the unticked ones in order, and tick each once its verification passes, with save_draft, type tasks, id CH-002 and tick (its number); say so in a line. Finish with /bk:done.
+Keep the change consistent: when you edit one of its files, check the others and propose the follow-on edits, each through the review. Read one file with query (view changes, id CH-002, file); change one requirement with save_draft, type spec-change, its capability and requirement.
+
+## Proposal
+### Why
+
+A reset link that never expires can be used by anyone who finds it later.
+
+### What changes
+
+- Reset links expire 30 minutes after they are sent.
+- The reset email says when the link expires.
+
+### Capabilities
+
+- **AUTH** (modified): reset links expire 30 minutes after they are sent, and the reset email says when.
+
+### Impact
+
+The reset endpoint and the reset email template.
+
+## Spec change: AUTH
+### Added
+
+#### AUTH-R3 Reset link expires
+The system SHALL expire a reset link 30 minutes after it is sent.
+
+##### AUTH-R3-S1 Expired link
+- **WHEN** a user opens a reset link 31 minutes after it was sent
+- **THEN** they are told the link expired and offered a new one
+
+### Modified
+
+#### AUTH-R2 Request a reset link
+The system SHALL email a password reset link to a registered address on request, saying when the link expires.
+
+##### AUTH-R2-S1 Registered address
+- **WHEN** a user asks for a reset link for a registered email
+- **THEN** a reset link is emailed to that address, with the time it expires
+
+## Design
+### Summary
+
+Each reset link carries its issue time, signed, and the endpoint refuses links older than 30 minutes.
+
+### Context
+
+Reset links are random tokens stored with no time.
+
+### Design
+
+The token gains an issue time, signed with the existing reset key. The endpoint checks the signature, then the age.
+
+## Tasks
+### 1. Expiry
+
+- [x] 1.1 Add the issue time to reset tokens. Verify: token tests for a new and an old token.
+- [ ] 1.2 Refuse links older than 30 minutes. Verify: the "Expired link" scenario test (AUTH-R3-S1).
+
+### 2. Email
+
+- [ ] 2.1 Say when the link expires in the reset email. Verify: the "Registered address" scenario test (AUTH-R2-S1).
+
+## AUTH v1, in force
+How people prove who they are, and get back in when they cannot.
+- AUTH-R1 Sign in with email and password
+
+### AUTH-R2 Request a reset link
+The system SHALL email a password reset link to a registered address on request.
+
+#### AUTH-R2-S1 Registered address
+- **WHEN** a user asks for a reset link for a registered email
+- **THEN** a reset link is emailed to that address
+
+## Open defects: none
+
+## Linked code: none yet

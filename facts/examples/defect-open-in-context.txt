@@ -1,0 +1,2 @@
+## Open defects
+- DEF-002 "Reset link lasts 3 minutes" in TK-001, found by US-001-TC2

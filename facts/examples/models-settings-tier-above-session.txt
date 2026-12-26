@@ -1,0 +1,4 @@
+process:
+  agents:
+    tiers:
+      thorough: { claude-code: { model: inherit, effort: { above: 1, least: xhigh } } }

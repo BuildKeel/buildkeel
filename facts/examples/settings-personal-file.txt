@@ -1,0 +1,5 @@
+code-edits: warn
+update-check: on
+agents:
+  claude-code:
+    spec-reviewer: { model: haiku, effort: low }

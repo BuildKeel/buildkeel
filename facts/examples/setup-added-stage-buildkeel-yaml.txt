@@ -1,0 +1,23 @@
+format: 5
+mode: full-sdlc
+repos:
+  - name: payments
+process:
+  chain:
+    - type: idea
+    - type: epic
+      requires: [design, security-review]
+    - type: feature
+      prefix: FT
+      dir: features
+    - type: story
+    - type: task
+  documents:
+    - type: security-review
+      name: security review
+      suffix: SR
+  gates:
+    approve: warn
+    start: warn
+    done: warn
+    lock: block

@@ -1,0 +1,26 @@
+A new thread "Reset by text message" would keep, in one commit in the spec repo, held by Ana on laptop:
+
+## Intent
+Let people reset their password by a code sent by text message, for those who cannot reach their email.
+
+## Approaches
+- A code by text message (leaning this way).
+- A magic link by text message.
+
+## Decisions and constraints
+- Codes, not links.
+
+## Dead ends and open questions
+- Which provider sends the texts?
+
+## Next
+Compare two text message providers on cost.
+
+## The user's words
+- "codes must work on another device, so no magic links"
+
+## Code read
+- src/reset/endpoint.ts
+
+Working notes:
+- Decision: a code, not a magic link [the user said "codes must work on another device, so no magic links"]

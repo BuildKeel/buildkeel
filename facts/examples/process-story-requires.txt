@@ -1,0 +1,8 @@
+process:
+  chain:
+    - type: idea
+    - type: epic
+      requires: []
+    - type: story
+      requires: [test-plan, design]
+    - type: task

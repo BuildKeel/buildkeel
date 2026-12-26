@@ -1,0 +1,8 @@
+Paused TK-001, held by Ana on laptop: recorded in tasks/TK-001/pauses/20261102T171500Z-k3q8.md, committed in the spec repo as 9a2b7c1.
+- Branch: bk/TK-001-reset-endpoint at 4c1d9e2
+- Tests: US-001-TC1 no test, US-001-TC2 no test
+- Open review findings: none
+- Left uncommitted: src/reset/endpoint.ts
+- Next: write the expiry check
+- Working notes kept: 1, in tasks/TK-001/notes/20261102T171500Z-m2xa.md
+- TK-001 is no longer active here, and its claim on this machine is released.

@@ -1,0 +1,1 @@
+Created defect DEF-002 "Expired link page shows a stack trace" at defects/DEF-002/defect.md, attached to TK-001@v1, where US-001-TC2 found it.

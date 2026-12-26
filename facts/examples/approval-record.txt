@@ -1,0 +1,11 @@
+artifact: US-002
+version: 1
+hash: sha256:9f2c4e…
+approvedBy: Jane Doe <jane@example.com>
+approvedAt: 2026-10-01T08:12:57Z
+template:
+  type: story
+  version: 1
+  source: built-in
+parent: EP-01@v1
+draftId: US-draft-k3x9

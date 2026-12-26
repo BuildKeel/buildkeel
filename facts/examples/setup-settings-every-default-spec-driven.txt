@@ -1,0 +1,39 @@
+process:
+  planning:
+    exploring: on               # on | off
+    design-options: { mode: ask, designers: 2 }   # off | ask | auto
+    readiness: { mode: ask, readers: 1 }          # off | ask | auto; 1 to 3 readers
+    edge-cases: auto            # off | ask | auto
+    build-ready-tasks: on       # on | off
+    plan-check: on              # on | off
+    spikes: on                  # on | off
+  runs:
+    build: fresh-agents         # fresh-agents | here: the first choice in /bk:build
+  checks:
+    tdd: reported               # reported | off
+    coverage: on                # on | off
+    mutation: off               # or: { command: "npm run mutate" }
+  reviews:
+    spec-compliance: on         # on | off
+    code-quality: on            # on | off
+    break-it: on                # on | off
+    each-task: on               # on | off
+  agents:
+    roles:
+      implementer: standard     # a tier: standard, principal, or your own; or inherit
+      spec-reviewer: standard
+      quality-reviewer: standard
+      final-spec-reviewer: principal
+      final-quality-reviewer: principal
+      break-it: standard
+      readiness-readers: standard
+      edge-cases: standard
+      designers: standard
+      note-checker: standard
+    handoff: { tier: principal, after: 2 }         # tier: none turns it off
+  continuity:
+    threads: ask                # off | ask | auto
+    heads-up: on                # on | off
+    learning-loop: on           # on | off
+  tests:
+    paths: []                   # test file patterns besides the usual ones

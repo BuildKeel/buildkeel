@@ -1,0 +1,1 @@
+Finished TK-001 "Reset endpoint" v1: its completion record keeps what was built, against which approved versions, and with which test results.

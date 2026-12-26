@@ -1,0 +1,1 @@
+- GLOSSARY.md was edited by hand, so it was not overwritten. What BuildKeel would write (-) and what the file holds instead (+):

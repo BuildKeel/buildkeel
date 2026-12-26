@@ -1,0 +1,6 @@
+process:
+  reviews:
+    spec-compliance: on   # the spec reviewer
+    code-quality: on      # the quality reviewer
+    break-it: off         # the break-it agent
+    each-task: on         # the review after each task

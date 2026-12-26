@@ -1,0 +1,8 @@
+change: CH-002
+title: Reset links expire
+discardedBy: Jane Doe <jane@example.com>
+discardedAt: 2026-10-14T10:15:00Z
+reason: replaced by CH-016
+ids:
+  - AUTH-R3
+  - AUTH-R3-S1

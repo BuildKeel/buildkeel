@@ -1,0 +1,2 @@
+settings:
+  contextBudget: 15000
