@@ -1,16 +1,16 @@
 {
   "name": "bk",
   "displayName": "BuildKeel",
-  "version": "0.9.0",
-  "description": "Keeps requirements, tests and code connected, from the business idea down to the commit, and gives Claude that full picture before it writes anything.",
+  "version": "0.9.1",
+  "description": "A plugin for AI coding agents. It brings decades of engineering discipline into the agent, so what your team builds is planned first, checked by agents that didn't write it, and kept as your team's memory.",
   "author": {
     "name": "BuildKeel"
   },
   "homepage": "https://buildkeel.ai",
   "keywords": [
-    "requirements",
-    "traceability",
-    "testing",
-    "specs"
+    "ai-coding-agent",
+    "spec-driven-development",
+    "code-review",
+    "testing"
   ]
 }

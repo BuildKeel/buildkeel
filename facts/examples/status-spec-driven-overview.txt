@@ -1,0 +1,43 @@
+BuildKeel status: Accounts, Spec-driven spec tree /home/ana/accounts-specs (format 6)
+In short: CH-002 is in progress here; 2 open changes; 2 findings in open changes; 4 scenarios with no tagged test; 1 failing; commits with no unit.
+
+Active unit here: CH-002 "Reset links expire" (change) on branch bk/CH-002-reset-links-expire.
+Spec repo: up to date at the last check (2026-10-01T09:00:00Z).
+Shared claims (buildkeel/claims, fetched in 140 ms): CH-002 held by Ana Lopez on ana-laptop since 2026-10-01T09:05:00Z.
+
+Open changes (2):
+- CH-002 "Reset links expire": 1 of 3 tasks done; proposal, spec change AUTH, design, tasks · in progress here
+  - scenario AUTH-R2-S1 "Registered address" has no tagged test.
+- CH-003 "Remember devices": 1 of 2 tasks done; proposal, spec change AUTH, tasks
+  - scenario AUTH-R1-S1 "Correct password" has no tagged test.
+
+Capability specs (2):
+- AUTH "Authentication" v1, written by CH-001; open changes to it: CH-002, CH-003
+- NOTIF "Notifications" v1, written by CH-001
+
+Claims on this machine (1):
+- CH-002: this working tree, branch bk/CH-002-reset-links-expire, since 2026-10-14T09:12:40Z
+
+Scenarios: 5, 1 with a tagged test (local results in this working tree).
+- No tagged test (4): AUTH-R1-S1, AUTH-R1-S2, AUTH-R2-S1, NOTIF-R1-S1
+- Failing (1): AUTH-R3-S1
+
+Defects: 1 open, 0 done.
+- DEF-001 "Reset email lands in spam": standalone, reported
+
+Ad-hoc work: 1 open, 0 done.
+- AH-001 "Fix typo in sign-in page"
+
+Commits with no unit, after each repo's baseline:
+- accounts-api: its baseline 4f2a9c1 is not in its history, so every commit counts.
+- accounts-api: 1 commit: e41b7d2 "Initial commit"
+
+Ready to start (4):
+- CH-002 "Reset links expire" (change, 1 of 3 tasks done): the active unit here
+- CH-003 "Remember devices" (change, 1 of 2 tasks done)
+- AH-001 ad-hoc unit "Fix typo in sign-in page"
+- DEF-001 defect "Reset email lands in spam"
+
+Offer to review CH-002 now, with fresh reviewers as /bk:review does: they judge its code against its requirements, scenarios and design, and their findings are recorded on the change. It finishes nothing: do not finish it unless the user asks.
+
+How this repository is set up (the mode, the numbering, the templates): /bk:settings.

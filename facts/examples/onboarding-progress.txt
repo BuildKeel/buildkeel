@@ -1,0 +1,9 @@
+Onboarding: 1 of 3 areas onboarded, from the map in onboarding/map.yaml.
+
+| Area | Paths | Where it stands |
+|---|---|---|
+| Password reset | src/reset/ | onboarded: 2 of 2 files described |
+| Billing | src/billing/ | not started: its one file is not described |
+| Accounts | src/accounts/ | partly done: 1 of 2 files described |
+
+Next area: Billing.

@@ -1,2 +1,2 @@
-This spec tree uses format 3; this version of BuildKeel uses format 5. The tree is read-only until it is migrated.
+This spec tree uses format 3; this version of BuildKeel uses format 6. The tree is read-only until it is migrated.
 To fix: Run /bk:migrate to upgrade it in one reviewable commit.

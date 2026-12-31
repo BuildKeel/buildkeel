@@ -8,7 +8,7 @@
     {
       "name": "bk",
       "source": "./plugins/bk",
-      "description": "Keeps requirements, tests and code connected, from the business idea down to the commit, and gives Claude that full picture before it writes anything."
+      "description": "A plugin for AI coding agents. It brings decades of engineering discipline into the agent, so what your team builds is planned first, checked by agents that didn't write it, and kept as your team's memory."
     }
   ]
 }

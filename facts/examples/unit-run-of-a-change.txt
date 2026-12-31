@@ -1,7 +1,7 @@
 Run of CH-002: 2 tasks to build, in this order: 2.2, 2.3.
-- 2.2 Email the code: what it uses is there
+- 2.2 Email the code: what it uses is there; checked by: AUTH-R2-S1
   - createResetCode (from 2.1): built differently, built as createResetCode(user: User), in place of createResetCode(userId)
-- 2.3 Store the code: something it uses is missing
+- 2.3 Store the code: something it uses is missing; checked by: AUTH-R2-S1
   - ResetCode (from 2.1): missing, its Built line says ResetCode was not built
 
 Next: 2.2, ready to start. Call this view again before each task: it is checked against what the tasks before it built.

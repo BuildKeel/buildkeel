@@ -36,3 +36,5 @@ End with one status, on its own line, then what supports it:
 - **blocked:** the reason, and what would unblock it.
 
 With finished or finished with concerns, add **Choices:** each choice you made by yourself about how to build, one line each: the choice; why; what it was chosen over; and the file and line where it is, such as `- a map for pending codes; why: lookups are by code; instead of: a list; at: src/auth/reset.ts:42`. Leave the list out when you made none.
+
+When your context lists decisions of earlier tasks that are not answered yet, add **Relies on:** the ID of each one your work builds on, one line each, such as `- TK-012-Dk3q`. Leave the list out when you built on none.

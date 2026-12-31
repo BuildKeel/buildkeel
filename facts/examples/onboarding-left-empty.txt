@@ -1,0 +1,3 @@
+Still as onboarding left them, with required sections empty (1):
+- US-E002 story "Invoices" v0: Story, Acceptance criteria
+Filling one in drafts its next version, which only completes it: nothing built on it becomes suspect.

@@ -1,0 +1,7 @@
+The map now has 3 areas, in onboarding/map.yaml, committed as "onboard: map of 3 areas" (5d1e2f3):
+
+| Area | Repo | Paths | What it does |
+|---|---|---|---|
+| Password reset | payments-api | src/reset/ | Reset by email |
+| Billing | payments-api | src/billing/ | Invoices and totals |
+| Accounts | payments-api | src/accounts/ | Profiles and settings |

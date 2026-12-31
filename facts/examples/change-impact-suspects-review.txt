@@ -10,6 +10,7 @@ Suspect (2):
 1. Task TK-001 "Reset endpoint": any change to US-001 affects it.
    Finished (tasks/TK-001/completions/20261001T120000Z-sam.yaml): 1 commit in payments-api: a1b2c3d Add the reset endpoint.
    Files: src/reset/endpoint.ts, test/reset.test.ts.
+   It is closed, and never reopened: "needs change" drafts a new task under US-001 that follows it, and leaves TK-001 and its record as they are.
 2. Test case US-001-TC2 "Link expires" in US-001-TP v1: covers US-001-AC2.
 
 Each stays suspect until the user decides, one at a time: still valid (it is kept as it is and counts as built against the new version) or needs change (a new draft of it, or of its test plan, to update and approve).

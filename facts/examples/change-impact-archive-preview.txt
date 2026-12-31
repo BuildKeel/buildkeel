@@ -1,0 +1,16 @@
+Archiving CH-002 "Reset links expire" would make 2 items suspect. Nothing is marked yet.
+
+AUTH, from v1 to what CH-002 would make it:
+- AUTH-R2 removed by CH-002
+  was:
+    ### AUTH-R2 Request a reset link
+    The system SHALL email a password reset link to a registered address on request.
+
+    #### AUTH-R2-S1 Registered address
+    - **WHEN** a user asks for a reset link for a registered email
+    - **THEN** a reset link is emailed to that address
+Would become suspect (2):
+1. CH-001 "Sign in and reset", which built AUTH-R1, AUTH-R2.
+   Finished (changes/CH-001/completions/20261010T080000Z-jane-doe.yaml): 1 commit in accounts-api: a1b2c3d Sign in and reset.
+   Files: src/reset.ts, src/signin.ts.
+2. The tests of AUTH-R2-S1 "Registered address", as CH-001 recorded them: test/reset.test.ts > emails a link [AUTH-R2-S1].

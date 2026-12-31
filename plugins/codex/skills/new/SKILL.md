@@ -121,6 +121,8 @@ Ask with BuildKeel's `ask` tool (`mcp__buildkeel__ask`), your reading first, the
 
 List every draft you saved, with its ID and title, and anything `save_draft` reported as still missing. Offer to fix what is missing or to revise any draft. Remind the user that drafts are approved with $bk:approve; a task's own test plan, when `save_draft` says it is recorded, needs no approval.
 
+When a save's result lists decisions that are ok for now in the files the new work covers, tell the user each one, and ask whether this work is to settle it; if so, name the decision, with the task it follows, where the task says what it follows. More work on a task that is closed is never a new version of it: draft a new task that names the closed one as the task it follows, in its frontmatter in Full SDLC, and on a Follows line under the task in a change's task list.
+
 Do not create or edit spec tree files yourself; `save_draft` does all writing.
 
 ## In a Spec-driven tree

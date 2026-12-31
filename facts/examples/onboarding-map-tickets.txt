@@ -1,0 +1,10 @@
+tickets:
+  - key: PAY-14
+    link: https://example.atlassian.net/browse/PAY-14
+    title: Email template
+    outcome: carried
+    artifact: TK-E004
+  - key: PAY-31
+    title: Reset by text
+    outcome: left-out
+    why: open

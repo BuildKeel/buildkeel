@@ -1,0 +1,4 @@
+Existing code (payments-api):
+- Described: 38 of 152 files (25%), by the paths artifacts cover and the commits of their work; tests and the spec tree are left out.
+- Areas: 2 of 6 areas onboarded, from the map in onboarding/map.yaml; next: Billing.
+- Tests: 14 of 20 onboarded test cases (70%) have a test, tagged or matched; 3 tests in the latest report match no test case.

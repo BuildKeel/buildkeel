@@ -17,7 +17,7 @@ BuildKeel is a plugin for AI coding agents. It brings decades of engineering dis
 </p>
 
 <p align="center">
-  <b><a href="#install">Install</a></b> · <a href="#built-in-checks-the-agent-that-wrote-it-never-grades-it">Built-in checks</a> · <a href="#the-agents">The agents</a> · <a href="#team-memory-a-guide-for-new-developers-a-guiding-light-for-agents">Team memory</a> · <a href="docs/getting-started.md">Your first change</a> · <a href="https://buildkeel.ai/demo/">Watch the demo</a> · <a href="docs/README.md">Docs</a> · <a href="https://buildkeel.ai">buildkeel.ai</a>
+  <b><a href="#install">Install</a></b> · <a href="#built-in-checks-the-agent-that-wrote-it-never-grades-it">Built-in checks</a> · <a href="#the-agents">The agents</a> · <a href="#team-memory-a-guide-for-new-developers-a-guiding-light-for-agents">Team memory</a> · <a href="https://buildkeel.ai/docs/getting-started/">Your first change</a> · <a href="https://buildkeel.ai/demo/">Watch the demo</a> · <a href="https://buildkeel.ai/docs/">Docs</a> · <a href="https://buildkeel.ai">buildkeel.ai</a>
 </p>
 
 <table>
@@ -94,11 +94,11 @@ What makes a check adversarial:
 
 Every finding must be fixed, set aside with a reason, or rejected with evidence. None can be ignored, serious findings block the task until it is re-reviewed, and each answer is written into the record.
 
-**The checking harness advanced teams build for themselves, built in for every team.** See [Reviews and the fix loop](docs/reviews.md) and [TDD evidence](docs/tdd.md).
+**The checking harness advanced teams build for themselves, built in for every team.** See [Reviews and the fix loop](https://buildkeel.ai/docs/reviews/) and [TDD evidence](https://buildkeel.ai/docs/tdd/).
 
 ## The agents
 
-BuildKeel brings ten agents of its own. Each starts in a fresh session with one job, and only the implementer and break-it write anything. By default every agent runs on your session's own model; `/bk:models` sets a model and effort for each role. See [Models and effort per role](docs/models.md).
+BuildKeel brings ten agents of its own. Each starts in a fresh session with one job, and only the implementer and break-it write anything. By default every agent runs on your session's own model; `/bk:models` sets a model and effort for each role. See [Models and effort per role](https://buildkeel.ai/docs/models/).
 
 | Agent | What it does | When it runs |
 |---|---|---|
@@ -129,14 +129,14 @@ What your team learns is kept: its vocabulary, its rules, its hard decisions and
 - **There when needed.** The lessons about a file appear when someone is about to change it.
 - **Agreed by people.** Nothing enters the team's playbook until a person agrees.
 
-See [The playbook](docs/glossary-practices-adrs.md), [Notes on the code](docs/heads-up-notes.md) and [Working notes and threads](docs/working-notes.md).
+See [The playbook](https://buildkeel.ai/docs/glossary-practices-adrs/), [Notes on the code](https://buildkeel.ai/docs/heads-up-notes/) and [Working notes and threads](https://buildkeel.ai/docs/working-notes/).
 
 ## Two modes
 
 - **Spec-driven** (the default): capability specs say how your system behaves, and each piece of work is a change to them. Nothing waits for a sign-off.
 - **Full SDLC**: your team's stages, from business idea down through epics, user stories and tasks, with approvals and gates.
 
-A team can start Spec-driven and move to Full SDLC later. See [Choose a mode](docs/modes.md).
+A team can start Spec-driven and move to Full SDLC later. See [Choose a mode](https://buildkeel.ai/docs/modes/).
 
 ## Install
 
@@ -176,7 +176,7 @@ npx buildkeel install --antigravity
 
 Then set up each repository once with `/bk:init`. Joining a repository that is set up already? Installing is all you need. To check it worked, run `/bk:status`.
 
-For one project only, updating and removing, see [Install](docs/install.md).
+For one project only, updating and removing, see [Install](https://buildkeel.ai/docs/install/).
 
 ## Your first change
 
@@ -189,17 +189,17 @@ Each step happens when you choose it.
 5. **Finish.** `/bk:done` runs the final review, shows every finding with its answer, and writes the record.
 6. **Ask why.** In a new session, ask in plain words why the code is the way it is. Each point names its source.
 
-The whole walk-through is in [Your first change](docs/getting-started.md).
+The whole walk-through is in [Your first change](https://buildkeel.ai/docs/getting-started/).
 
 ## When something goes wrong
 
 - **"BuildKeel needs Node.js 20 or later":** install or update Node.js, then start a new session.
 - **The `buildkeel` server is not connected in `/mcp`:** check that `node --version` works in the terminal you start your coding agent from, then start a new session.
-- **Anything else:** see [Troubleshooting](docs/troubleshooting.md).
+- **Anything else:** see [Troubleshooting](https://buildkeel.ai/docs/troubleshooting/).
 
 ## What stays on your machine
 
-Everything BuildKeel writes is a plain file in your own git repositories, or in `~/.buildkeel/` on your machine. It needs no server and no account. It sends no artifact content, code or usage anywhere. Its only network calls are git against your own remotes and, once a day, a request to the npm registry for its latest version number, which sends nothing about you or your work and can be turned off (see [Personal settings](docs/settings.md#personal-settings)).
+Everything BuildKeel writes is a plain file in your own git repositories, or in `~/.buildkeel/` on your machine. It needs no server and no account. It sends no artifact content, code or usage anywhere. Its only network calls are git against your own remotes and, once a day, a request to the npm registry for its latest version number, which sends nothing about you or your work and can be turned off (see [Personal settings](https://buildkeel.ai/docs/settings/#personal-settings)).
 
 ## Commands
 
@@ -226,7 +226,7 @@ Commands are shown in Claude Code's form. In Codex, type `$bk:` in place of `/bk
 
 ## Documentation
 
-Start with [Your first change](docs/getting-started.md). For the two modes, see [Choose a mode](docs/modes.md); on a codebase that already exists, [Start on existing code](docs/onboarding.md); for every feature, [Features](docs/what-buildkeel-does.md). Every guide is listed in the [documentation index](docs/README.md), and on [buildkeel.ai](https://buildkeel.ai/docs/).
+Start with [Your first change](https://buildkeel.ai/docs/getting-started/). For the two modes, see [Choose a mode](https://buildkeel.ai/docs/modes/); on a codebase that already exists, [Start on existing code](https://buildkeel.ai/docs/onboarding/); for every feature, [Features](https://buildkeel.ai/docs/what-buildkeel-does/). Every guide is listed in the [documentation index](https://buildkeel.ai/docs/), and on [buildkeel.ai](https://buildkeel.ai/docs/).
 
 ## License
 

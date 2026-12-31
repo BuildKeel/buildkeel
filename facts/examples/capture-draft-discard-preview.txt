@@ -1,0 +1,3 @@
+Discarding the draft of TK-001 "Reset endpoint" v2 will:
+- write tasks/TK-001/task.md back as v1, the version approved, which stays in force
+- commit it in the spec repo, if any of it was committed

@@ -1,0 +1,5 @@
+testCase: US-E001-TC1
+tests:
+  - test/reset.test.ts > emails a reset link
+matchedBy: Jane Doe <jane@example.com>
+matchedAt: 2026-10-03T10:02:11Z

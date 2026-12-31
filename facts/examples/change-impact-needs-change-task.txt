@@ -1,0 +1,1 @@
+- [ ] 2.2 Revisit the tests of AUTH-R2-S1 (test/reset.test.ts > emails a link [AUTH-R2-S1]) for AUTH-R2, changed by CH-002. Verify: they check AUTH-R2 as it now reads, and pass.

@@ -1,0 +1,8 @@
+openQuestions:
+  - id: Q1
+    about: Reset link lifetime
+    code: Links last 60 minutes (src/reset/token.ts)
+    source: Links last 30 minutes
+    sources: [PAY-12]
+    leftOpenBy: Jane Doe <jane@example.com>
+    leftOpenAt: 2026-10-15T09:12:00Z

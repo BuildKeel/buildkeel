@@ -1,0 +1,7 @@
+1 of 2 test cases under US-E001 "Password reset" has a test, tagged with its ID or matched to it.
+
+No test yet (1):
+- US-E001-TC2 Link lasts an hour (US-E001-TP, covers US-E001-AC2)
+
+Tests in the latest report (.buildkeel/report.xml) that match no test case (1), anywhere in the tree:
+- test/invoice.test.ts > totals an invoice

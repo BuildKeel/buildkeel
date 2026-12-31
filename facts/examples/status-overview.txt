@@ -1,4 +1,4 @@
-BuildKeel status: Payments, spec tree /home/ana/payments-specs (format 5)
+BuildKeel status: Payments, spec tree /home/ana/payments-specs (format 6)
 In short: TK-001 is in progress here; 3 units are ready to start; 1 gap in coverage or required documents; 1 approval not pushed; 1 commit with no unit.
 
 Active unit here: TK-001 task "Reset endpoint" on branch bk/TK-001-reset-endpoint.

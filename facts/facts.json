@@ -1,6 +1,6 @@
 {
-  "release": "0.9.0",
-  "format": 5,
+  "release": "0.9.1",
+  "format": 6,
   "hosts": [
     {
       "id": "claude-code",
@@ -548,7 +548,11 @@
       "switches",
       "handoffs",
       "executions",
-      "as-built"
+      "as-built",
+      "waiting",
+      "decisions",
+      "closings",
+      "agreements"
     ],
     "earlierRecordFolders": [
       "runs"

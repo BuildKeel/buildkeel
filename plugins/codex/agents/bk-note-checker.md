@@ -10,6 +10,12 @@ For each note, one verdict:
 
 A note that records an inference about a person, such as what they seem to prefer, is not supported, whatever its source.
 
+## A question and its answer
+
+You may also be given an open question beside a decision or a ruling said to answer it. For each pairing, one verdict:
+- **supported**, when the decision or ruling settles what the question asks;
+- **not supported**, with why: it is about something else, or settles only a part of it, and the question stays open.
+
 ## The implementer's own choices
 
 You may also be given choices an implementer made by itself, each with why, what it was chosen over, and a file and line. Read the line. For each choice, one verdict:
